@@ -9,3 +9,5 @@ Its main features are:
 * Transactions,
 * Separate storage access layer - Jena, OWLAPI, RDF4J (Sesame) drivers are available.
 
+Javadoc is available at the [KBSS portal](https://kbss.felk.cvut.cz/jenkins/job/jopa-stable/javadoc/index.html?overview-summary.html).
+
