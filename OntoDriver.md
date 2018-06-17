@@ -32,6 +32,18 @@ Jena OntoDriver configuration parameters and their possible values can be found 
 
 Note also that to Jena applies the `cz.cvut.jopa.reasonerFactoryClass` parameter, which allows to specify a Jena-compatible reasoner implementation.
 
+The driver supports two transaction isolation strategies:
+
+#### Read-committed
+Each transaction keeps a local model consisting of added and removed statements. Find statements operations are run against a shared model and their results are enhanced with the transaction-local changes. However, this means that when the shared model changes, e.g. another transaction commits changes to it, a find operation may produce different results in subsequent calls.
+
+The local model changes **do not** apply to SPARQL query results, which are run against the shared model only.
+
+#### Snapshot-based
+Each transaction on begin creates a complete snapshot of the dataset and operates on it. On commit, the changes done to it are merged into the main dataset. This strategy provides better isolation, but is more demanding in terms of memory.
+
+This strategy is also used when a reasoner is specified for the driver, because the reasoner has to operate on a single model (i.e. it is not possible to use a reasoner and the read-committed strategy).
+
 ## OWL API OntoDriver
 
 The OWL API driver supports access to proper OWL (2) ontologies via [OWL API](https://owlcs.github.io/owlapi/).
@@ -44,6 +56,8 @@ OWL API also can make use of the `cz.cvut.jopa.reasonerFactoryClass` parameter -
 
 The driver supports SPARQL DL queries by relying on [OWL2Query](https://kbss.felk.cvut.cz/web/kbss/owl2query). However, the range of operators implemented is limited.
 
+The OWL API driver uses the _snapshot-based_ transaction isolation strategy, described above.
+
 ## RDF4J OntoDriver
 
 The RDF4J driver is still referred to as _Sesame driver_ in the code, because it was written against the original Sesame API. However, it has since been modified to use the more recent [RDF4J API](http://rdf4j.org/). But it is still possible to connect to Sesame servers.
@@ -54,3 +68,5 @@ Supported storages are:
 * In-memory - has to be configured via the `cz.cvut.kbss.ontodriver.sesame.use-volatile-storage` property.
 * RDF4J native store - specify a valid folder on file system and RDF4J will create the necessary binary files (or load the data if they already exist).
 * RDF4J server repository - if a URL of remote RDF4J repository is specified, the driver will connect to it.
+
+The RDF4J driver uses the _read-committed_ transaction isolation strategy described above.
