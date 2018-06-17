@@ -1,0 +1,56 @@
+OntoDriver is a data access layer used by JOPA. Splitting storage access and the object-triple/ontology mapping allows storage-specific OntoDriver implementations to be added easily. In addition, the application can then switch the underlying storage by merely changing a few configuration parameters in the persistence setup.
+
+This page gives an overview of setting up the persistence and some basic insight into the configuration of the particular OntoDriver implementations.
+
+## Persistence Setup
+
+Initializing persistence is done by calling the `Persistence.createEntityManagerFactory()` method with appropriate properties. There are several required parameters:
+
+| Parameter | Explanation |
+|---------- | ------------|
+| `cz.cvut.jopa.scanPackage` | The package in which entity declarations reside. |
+| `javax.persistence.provider` | This is mostly a legacy of JOPA's resemblance to JPA. Use `cz.cvut.kbss.jopa.model.JOPAPersistenceProvider` for JOPA. |
+| `cz.cvut.jopa.dataSource.class` | `DataSource` implementation to use. This is how the OntoDriver implementation is specified. Each of the drivers has a dedicated `DataSource` implementation class. |
+| `cz.cvut.jopa.ontology.physicalURI` | Physical URI of the storage. This can be a remote RDF4J repository URL, a folder for Jena TDB or an OWL file location. A physical URI is required also for in-memory storage. However, its value is not important in this case. |
+
+JOPA no longer requires a logical ontology IRI, since a) RDF4J and Jena don't need it for RDF access and b) OWLAPI also supports anonymous ontologies, so it is not strictly speaking required to specify a logical IRI.
+
+## OntoDriver Configuration
+
+Common OntoDriver configuration parameters can be found, together with their explanation, in class [`cz.cvut.kbss.ontodriver.config.OntoDriverProperties`](https://github.com/kbss-cvut/jopa/blob/master/ontodriver-api/src/main/java/cz/cvut/kbss/ontodriver/config/OntoDriverProperties.java).
+
+## Jena OntoDriver
+
+The [Jena](http://jena.apache.org/) OntoDriver is the latest implementation of OntoDriver. It can use the following underlying storages:
+* In-memory - a transactional Jena `Dataset` is created.
+* File - Jena `RDFDataMng` is used to load a model from a file.
+* TDB
+
+Support for Jena SDB was also considered, but since the SDB project development has stopped it is unlikely that it will be implemented in the Jena OntoDriver.
+
+Jena OntoDriver configuration parameters and their possible values can be found in [`cz.cvut.kbss.ontodriver.jena.config.JenaOntoDriverProperties`](https://github.com/kbss-cvut/jopa/blob/master/ontodriver-jena/src/main/java/cz/cvut/kbss/ontodriver/jena/config/JenaOntoDriverProperties.java).
+
+Note also that to Jena applies the `cz.cvut.jopa.reasonerFactoryClass` parameter, which allows to specify a Jena-compatible reasoner implementation.
+
+## OWL API OntoDriver
+
+The OWL API driver supports access to proper OWL (2) ontologies via [OWL API](https://owlcs.github.io/owlapi/).
+
+The driver supports some specific features, namely _module extraction_ where signature-based submodules of the main ontology can be extracted to improve performance. Also, OWL API allows a mapping file to be specified which is used when resolving logical IRIs of ontologies, e.g. in imports.
+
+The parameters are explained in [`cz.cvut.kbss.ontodriver.owlapi.config.OwlapiOntoDriverProperties`](https://github.com/kbss-cvut/jopa/blob/master/ontodriver-owlapi/src/main/java/cz/cvut/kbss/ontodriver/owlapi/config/OwlapiOntoDriverProperties.java).
+
+OWL API also can make use of the `cz.cvut.jopa.reasonerFactoryClass` parameter - a `OWLReasoner`-compatible implementation class has to be specified.
+
+The driver supports SPARQL DL queries by relying on [OWL2Query](https://kbss.felk.cvut.cz/web/kbss/owl2query). However, the range of operators implemented is limited.
+
+## RDF4J OntoDriver
+
+The RDF4J driver is still referred to as _Sesame driver_ in the code, because it was written against the original Sesame API. However, it has since been modified to use the more recent [RDF4J API](http://rdf4j.org/). But it is still possible to connect to Sesame servers.
+
+Driver configuration parameters with explanation can be found in [`cz.cvut.kbss.ontodriver.sesame.config.SesameOntoDriverProperties`](https://github.com/kbss-cvut/jopa/blob/master/ontodriver-sesame/src/main/java/cz/cvut/kbss/ontodriver/sesame/config/SesameOntoDriverProperties.java). Mainly, it is about deciding whether and RDFS forward chaining rule-based reasoner should be used or not.
+
+Supported storages are:
+* In-memory - has to be configured via the `cz.cvut.kbss.ontodriver.sesame.use-volatile-storage` property.
+* RDF4J native store - specify a valid folder on file system and RDF4J will create the necessary binary files (or load the data if they already exist).
+* RDF4J server repository - if a URL of remote RDF4J repository is specified, the driver will connect to it.
