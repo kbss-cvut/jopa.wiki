@@ -26,7 +26,7 @@ Then, add one of the OntoDriver implementations:
 ## AspectJ
 JOPA uses AspectJ aspects to get notified of calls to entity getters and setters. The _getter aspect_ is important for lazy loading support. The _setter aspect_ allows JOPA to track transactional changes to entities. 
 
-There is one scenario in which AspectJ may be skipped - if the entities do not require lazy loading (fairly common) and if changes during transactions need not be tracked. For instance, if the application uses DAOs and update implementations look something like
+Prior to version **0.9.11**, there was one scenario in which AspectJ may have been skipped - if the entities did not require lazy loading (fairly common) and if changes during transactions needed not be tracked. For instance, if the application used DAOs and update implementations looked something like
 ```java
 public void update(T entity) {
 // em is EntityManager instance
@@ -35,8 +35,9 @@ em.merge(entity);
 em.getTransaction.commit();
 }
 ```
-i.e., simply put, if there are no entity setter calls during a transaction, then the aspects not firing cause no harm.
-In all other cases, the _aspectj-maven-plugin_ needs to be included in the `build` section of `pom.xml`:
+i.e., simply put, if there were no entity setter calls during a transaction, then the aspects not firing caused no harm. However, since rewriting the `BeanListenerAspect` to Java, AspectJ processing is required always, otherwise, the application will fail with `ClassCastException` when trying to cast entities to `Manageable`, defined by the aspect.
+
+Thus, the _aspectj-maven-plugin_ needs to be included in the `build` section of `pom.xml`:
 
 ```xml
 <build>
