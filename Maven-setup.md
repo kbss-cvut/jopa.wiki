@@ -37,7 +37,11 @@ em.getTransaction.commit();
 ```
 i.e., simply put, if there were no entity setter calls during a transaction, then the aspects not firing caused no harm. However, since rewriting the `BeanListenerAspect` to Java, AspectJ processing is required always, otherwise, the application will fail with `ClassCastException` when trying to cast entities to `Manageable`, defined by the aspect.
 
-Thus, the _aspectj-maven-plugin_ needs to be included in the `build` section of `pom.xml`:
+Thus, AspectJ weaving has to be done either at compilation time or at load time. The following sections show two examples of setting up AspectJ weaving on a project using JOPA.
+
+### Compile-time Weaving
+
+[aspectj-maven-plugin](https://github.com/mojohaus/aspectj-maven-plugin) is used to weave entity classes at compile time. The following snippet shows how to set up the plugin to weave classes in `pom.xml`:
 
 ```xml
 <build>
@@ -83,4 +87,50 @@ Thus, the _aspectj-maven-plugin_ needs to be included in the `build` section of 
    </plugins>
 </build>
 ```
+Unfortunately, the current _aspectj-maven-plugin_ version (_1.11_) supports only Java 8, because it relies on an older version of the AspectJ compiler. Thus, the project has to be built by Java 8.
 
+### Load-time Weaving
+
+As of JOPA **0.10.5**, it is also possible to use [load-time weaving](https://www.eclipse.org/aspectj/doc/released/devguide/ltw.html) to weave JOPA aspects into project entities. This allows to work around the issue of _aspectj-maven-plugin_ not supporting Java 9 and later, because the AspectJ weaver is referenced directly, so a later version can be used (AspectJ supports Java 9 since version 1.9.0, version 1.9.1 supports also Java 10).
+
+The following snippets show how to set up load time weaving.
+
+Command line application (e.g. Spring Boot):
+```sh
+java -javaagent:path/to/aspectj-weaver-1.9.1.jar -jar application.jar
+```
+
+Maven exec plugin:
+```xml
+<groupId>org.codehaus.mojo</groupId>
+    <artifactId>exec-maven-plugin</artifactId>
+        <version>1.4.0</version>
+        <executions>
+            <execution>
+                <id>default-cli</id>
+                <configuration>
+                     <executable>java</executable>
+                            <arguments>
+                                <argument>-javaagent:${user.home}/.m2/repository/org/aspectj/aspectjweaver/1.9.1/aspectjweaver-1.9.1.jar</argument>
+                                <argument>-classpath</argument>
+                                <classpath/>
+                                <argument>cz.cvut.kbss.jopa.example01.Example</argument>
+                                <argument>manual</argument>
+                            </arguments>
+                </configuration>
+            </execution>
+        </executions>
+    </artifactId>
+</groupId>
+```
+Weaving tests with _maven-surefire-plugin_:
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-surefire-plugin</artifactId>
+    <version>2.22.0</version>
+    <configuration>
+        <argLine>-javaagent:${user.home}/.m2/repository/org/aspectj/aspectjweaver/1.9.1/aspectjweaver-1.9.1.jar</argLine>
+    </configuration>
+</plugin>
+```
