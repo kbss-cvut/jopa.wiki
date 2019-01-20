@@ -69,4 +69,8 @@ Supported storages are:
 * RDF4J native store - specify a valid folder on file system and RDF4J will create the necessary binary files (or load the data if they already exist).
 * RDF4J server repository - if a URL of remote RDF4J repository is specified, the driver will connect to it.
 
+#### Repository Configuration
+Since version 0.11.0 it is also possible to pass a path to a repository configuration file (usually TTL) to the driver. The content of this file is then used to configure the embedded storage (in-memory or local native). This way, a SPIN storage with custom rules can be created in memory or as a local native repository without starting a full-blown RDF4J server.
+To exploit this configuration, pass a path to the repository configuration file using the `cz.cvut.kbss.ontodriver.sesame.repository-config` property to the driver. The path may be relative or absolute (more is described in Javadoc to the `SesameOntoDriverProperties` class). Examples of various repository configuration files can be found in the RDF4J GitHub repository - [https://github.com/eclipse/rdf4j/tree/master/repository/api/src/main/resources/org/eclipse/rdf4j/repository/config](https://github.com/eclipse/rdf4j/tree/master/repository/api/src/main/resources/org/eclipse/rdf4j/repository/config).
+
 The RDF4J driver uses the _read-committed_ transaction isolation strategy described above.
