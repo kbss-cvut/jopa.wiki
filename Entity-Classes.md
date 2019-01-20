@@ -53,9 +53,9 @@ The semantics of lifecycle callback methods correspond to the semantics defined 
 can be found there. In a nutshell, `PrePersist` and `PreRemove` are invoked before the respective entity manager operations are executed. 
 `PostPersist` and `PostRemove` are invoked after the entity has been made persistent/removed.
 
-`PreUpdate` and `PostUpdate` occur before and after new entity state has been merged into the underlying repository.
+`PreUpdate` and `PostUpdate` occur before and after new entity state has been merged into the underlying repository. Note that if the lifecycle listener modifies the state of the entity on which it was invoked (e.g. when setting provenance data on update), the listener is not invoked again. This is to prevent endless loops.
+
 `PostLoad` is invoked after the entity has been loaded into the persistence context. It also applies to query
-results. In case of lazily loaded attributes, the `PostLoad` will occur when the relationship is triggerred and the
-entity is loaded.
+results. In case of lazily loaded attributes, the `PostLoad` will occur when the relationship is triggerred and the entity is loaded.
 
 All the lifecycle operations are cascaded.
