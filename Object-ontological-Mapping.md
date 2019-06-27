@@ -4,15 +4,15 @@ The annotations tell JOPA which classes it should consider as entity classes, wh
 
 The most important annotations in this regard are:
 
-### @OWLClass
+### [@OWLClass](https://kbss.felk.cvut.cz/jenkins/view/JOPA/job/jopa-stable/javadoc/cz/cvut/kbss/jopa/model/annotations/OWLClass.html)
 `@OWLClass` is placed on a Java class and specifies that this class is a part of the persistence unit metamodel. It has one attribute - `iri` - whose value maps the class to the corresponding RDFS/OWL class.
 
-### @Id
+### [@Id](https://kbss.felk.cvut.cz/jenkins/view/JOPA/job/jopa-stable/javadoc/cz/cvut/kbss/jopa/model/annotations/Id.html)
 `@Id` marks field which contains the instance's identifier (IRI in ontological terms). Supported types are `String`, `java.net.URI` and `java.net.URL`.
 
-The identifier can be marked as `generated`, so that when an instance with an empty identifier is persisted, JOPA will generate the identifier value.
+The identifier can be marked as `generated`, so that when an instance with an empty identifier is persisted, JOPA will generate the identifier value. The generated identifier is generally based on the entity class IRI, with some random data appended to it.
 
-### @OWLObjectProperty
+### [@OWLObjectProperty](https://kbss.felk.cvut.cz/jenkins/view/JOPA/job/jopa-stable/javadoc/cz/cvut/kbss/jopa/model/annotations/OWLObjectProperty.html)
 `@OWLObjectProperty` marks Java attributes which reference other objects. In OWL, this corresponds to _object properties_, which link individuals to other individuals. RDF makes no such distinction.
 
 However, for JOPA, the distinction between `@OWLObjectProperty` and other kinds of properties (see below) is important. They tell it whether it should expect a literal value (like an integer, String) or a resource's identifier. Therefore, when using RDF-based storage like RDF4J, `@OWLObjectProperty` should still be used, marking fields whose type is either another entity class or `String`/`java.net.URI`/`java.net.URL`. In case the type is `String`/`URI`/`URL`, JOPA will assume that the intended value is an individual's identifier (this is referred to as _plain identifier object property_ in Javadoc and source code. No other types can be used for fields annotated with `@OWLObjectProperty`.
@@ -23,7 +23,7 @@ The `iri` attribute represents the property to which the annotated attribute is 
 
 `cascade` whether entity manager operations should be cascaded over this attribute. This works the same way as in cascading in JPA.
 
-### @OWLDataProperty
+### [@OWLDataProperty](https://kbss.felk.cvut.cz/jenkins/view/JOPA/job/jopa-stable/javadoc/cz/cvut/kbss/jopa/model/annotations/OWLDataProperty.html)
 `@OWLDataProperty` marks a literal-valued field. This corresponds to an OWL _datatype property_. Again, RDF does not care about this distinction, but JOPA will assume the value to be a literal and treat it as such. The annotated fields should not used Java primitive types but their wrapper equivalents, i.e. `Integer` for `int` etc.
 
 The `iri` attribute represents the property to which the annotated attribute is mapped.
@@ -32,7 +32,7 @@ The `iri` attribute represents the property to which the annotated attribute is 
 
 `lexicalForm` allows to load the property value into a `String` regardless of the type of the literal. This functionality, however, has a limitation - such an attribute would be read-only. This is because when the field is a String representing lexical form of the literal, JOPA has no way of knowing what the type of the literal should be when saving it (e.g., on persist, or even on update). Updating could thus lead to unintentional changes in the data. A safer way is thus to prevent modification of such values.
 
-### @OWLAnnotationProperty
+### [@OWLAnnotationProperty](https://kbss.felk.cvut.cz/jenkins/view/JOPA/job/jopa-stable/javadoc/cz/cvut/kbss/jopa/model/annotations/OWLAnnotationProperty.html)
 `@OWLAnnotationProperty` correspond to OWL _annotation properties_. The notion is not known in RDF, so when accessing RDF-based storages, this annotation can be ignored and `OWLDataProperty` used instead. However, when using OWL-based storage (i.e. currently only OWL API), the distinctions between different kinds of properties are significant.
 
 The `iri` attribute represents the property to which the annotated attribute is mapped.
