@@ -19,15 +19,27 @@ However, for JOPA, the distinction between `@OWLObjectProperty` and other kinds 
 
 The `iri` attribute represents the property to which the annotated attribute is mapped.
 
+`fetch` specifies whether the attribute value should be eagerly or lazily loaded (it is supposed to work the same as in JPA). Note that when using data access objects, it is usually better to have the `fetch` set to eager. Since JOPA currently does not support extended persistence contexts, once the loaded object becomes detached from the persistence context (usually when returned from DAO/service with transactional entity manager), lazily loaded attributes may be `null` without any way to load them. Defaults to `FetchType.LAZY`.
+
+`cascade` whether entity manager operations should be cascaded over this attribute. This works the same way as in cascading in JPA.
+
 ### @OWLDataProperty
 `@OWLDataProperty` marks a literal-valued field. This corresponds to an OWL _datatype property_. Again, RDF does not care about this distinction, but JOPA will assume the value to be a literal and treat it as such. The annotated fields should not used Java primitive types but their wrapper equivalents, i.e. `Integer` for `int` etc.
 
 The `iri` attribute represents the property to which the annotated attribute is mapped.
 
+`fetch` works same as above. It defaults to `FetchType.EAGER` for data properties.
+
+`lexicalForm` allows to load the property value into a `String` regardless of the type of the literal. This functionality, however, has a limitation - such an attribute would be read-only. This is because when the field is a String representing lexical form of the literal, JOPA has no way of knowing what the type of the literal should be when saving it (e.g., on persist, or even on update). Updating could thus lead to unintentional changes in the data. A safer way is thus to prevent modification of such values.
+
 ### @OWLAnnotationProperty
 `@OWLAnnotationProperty` correspond to OWL _annotation properties_. The notion is not known in RDF, so when accessing RDF-based storages, this annotation can be ignored and `OWLDataProperty` used instead. However, when using OWL-based storage (i.e. currently only OWL API), the distinctions between different kinds of properties are significant.
 
 The `iri` attribute represents the property to which the annotated attribute is mapped.
+
+`fetch` works same as above. It defaults to `FetchType.EAGER` for annotation properties.
+
+`lexicalForm` works the same way as above. If the annotation value is an resource/individual, its identifier is loaded into the attribute. The read-only conditions, however, applies to it as well.
 
 Below is a simple example of a JOPA entity, which makes use of all the aforementioned kinds of properties:
 
