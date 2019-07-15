@@ -62,7 +62,9 @@ The OWL API driver uses the _snapshot-based_ transaction isolation strategy, des
 
 The RDF4J driver is still referred to as _Sesame driver_ in the code, because it was written against the original Sesame API. However, it has since been modified to use the more recent [RDF4J API](http://rdf4j.org/). But it is still possible to connect to Sesame servers.
 
-Driver configuration parameters with explanation can be found in [`cz.cvut.kbss.ontodriver.sesame.config.SesameOntoDriverProperties`](https://github.com/kbss-cvut/jopa/blob/master/ontodriver-sesame/src/main/java/cz/cvut/kbss/ontodriver/sesame/config/SesameOntoDriverProperties.java). Mainly, it is about deciding whether and RDFS forward chaining rule-based reasoner should be used or not.
+Driver configuration parameters with explanation can be found in [`cz.cvut.kbss.ontodriver.sesame.config.SesameOntoDriverProperties`](https://github.com/kbss-cvut/jopa/blob/master/ontodriver-sesame/src/main/java/cz/cvut/kbss/ontodriver/sesame/config/SesameOntoDriverProperties.java). Mainly, it is about deciding whether an RDFS forward chaining rule-based reasoner should be used or not.
+
+Since version **0.13.0**, the implementation has switched from the deprecated `ForwardChainingRDFSInferencer` to the new `SchemaCachingRDFSInferencer`.
 
 Supported storages are:
 * In-memory - has to be configured via the `cz.cvut.kbss.ontodriver.sesame.use-volatile-storage` property.
