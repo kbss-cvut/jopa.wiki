@@ -32,6 +32,8 @@ The `iri` attribute represents the property to which the annotated attribute is 
 
 `lexicalForm` allows to load the property value into a `String` regardless of the type of the literal. This functionality, however, has a limitation - such an attribute would be read-only. This is because when the field is a String representing lexical form of the literal, JOPA has no way of knowing what the type of the literal should be when saving it (e.g., on persist, or even on update). Updating could thus lead to unintentional changes in the data. A safer way is thus to prevent modification of such values.
 
+`simpleLiteral` configures the property to be stored/accessed as a RDF *simple literal*, i.e. a literal stored as `xsd:string`. Simple literals allow to store string literals without worrying about language tags. Note that language tagged strings can be loaded as simple literals. However, any changes to them will be stored as simple literals, so language information will be lost in that case.
+
 ### [@OWLAnnotationProperty](https://kbss.felk.cvut.cz/jenkins/view/JOPA/job/jopa-stable/javadoc/cz/cvut/kbss/jopa/model/annotations/OWLAnnotationProperty.html)
 `@OWLAnnotationProperty` correspond to OWL _annotation properties_. The notion is not known in RDF, so when accessing RDF-based storages, this annotation can be ignored and `OWLDataProperty` used instead. However, when using OWL-based storage (i.e. currently only OWL API), the distinctions between different kinds of properties are significant.
 
@@ -40,6 +42,8 @@ The `iri` attribute represents the property to which the annotated attribute is 
 `fetch` works same as above. It defaults to `FetchType.EAGER` for annotation properties.
 
 `lexicalForm` works the same way as above. If the annotation value is an resource/individual, its identifier is loaded into the attribute. The read-only conditions, however, applies to it as well.
+
+`simpleLiteral` works the same way as in data properties (see above). If the annotation value is an resource/individual, its identifier is loaded into the attribute.
 
 Below is a simple example of a JOPA entity, which makes use of all the aforementioned kinds of properties:
 
