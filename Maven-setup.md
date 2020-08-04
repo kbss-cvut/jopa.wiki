@@ -89,6 +89,15 @@ Thus, AspectJ weaving has to be done either at compilation time or at load time.
 ```
 Unfortunately, the current _aspectj-maven-plugin_ version (_1.11_) supports only Java 8, because it relies on an older version of the AspectJ compiler. Thus, the project has to be built by Java 8.
 
+#### Java 9 and Beyond
+
+To be able to use later versions of Java, it is possible to switch to one of the _aspectj-maven-plugin_ forks which add support for Java 9 and beyond. The best known is Nick Wong's [aspectj-maven-plugin](https://github.com/nickwongdev/aspectj-maven-plugin) which currently allows to build a project with Java 13. The configuration of the plugin is the same as for the regular AspectJ maven plugin (see above), just the groupId of the plugin is different. Thus, the plugin is 
+```xml
+<groupId>com.nickwongdev</groupId>
+<artifactId>aspectj-maven-plugin</artifactId>
+<version>1.12.6</version>
+```
+
 ### Load-time Weaving
 
 As of JOPA **0.10.5**, it is also possible to use [load-time weaving](https://www.eclipse.org/aspectj/doc/released/devguide/ltw.html) to weave JOPA aspects into project entities. This allows to work around the issue of _aspectj-maven-plugin_ not supporting Java 9 and later, because the AspectJ weaver is referenced directly, so a later version can be used (AspectJ supports Java 9 since version 1.9.0, version 1.9.1 supports also Java 10).
