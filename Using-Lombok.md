@@ -1,8 +1,35 @@
 # JOPA with Lombok
 
-[Lombok](https://projectlombok.org/) is a library for generating boilerplate code like getters/setters, equals/hashCode, toString, constructors and other commonly defined methods. This makes it quite useful for making object model classes more succinct. However, Lombok is an annotation processor and it has been quite problematic to get it working with AspectJ weaving required by JOPA.
+[Lombok](https://projectlombok.org/) is a library for generating boilerplate code like getters/setters, equals/hashCode, toString, constructors and other commonly defined methods. This makes it quite useful for making object model classes more succinct. For example, a JOPA entity using Lombok to generate getters, setters, the default no-arg constructor, equals/hashCode and toString may look something like this:
 
-Nevertheless, it is possible to get them working together (at least with Maven and in IntelliJ IDEA).
+```java
+@Data
+@OWLClass(iri = Vocabulary.Student)
+public class Student implements Serializable {
+
+    @Id
+    private URI uri;
+
+    @ParticipationConstraints(nonEmpty = true)
+    @OWLDataProperty(iri = Vocabulary.p_key, simpleLiteral = true)
+    private String key;
+
+    @ParticipationConstraints(nonEmpty = true)
+    @OWLDataProperty(iri = Vocabulary.p_firstName)
+    private String firstName;
+
+    @ParticipationConstraints(nonEmpty = true)
+    @OWLDataProperty(iri = Vocabulary.p_lastName)
+    private String lastName;
+
+    @OWLDataProperty(iri = Vocabulary.p_emailAddress)
+    private String email;
+}
+```
+
+However, Lombok is an annotation processor and it has been quite problematic to get it working with AspectJ weaving required by JOPA.
+
+Nevertheless, a configuration supporting both these tools at the same time is possible (at least with Maven and in IntelliJ IDEA).
 
 
 ## Lombok + AspectJ in Maven
@@ -55,7 +82,9 @@ Besides the usual Lombok dependency, the AspectJ maven plugin (or its alternativ
     </executions>
 </plugin>
 ```
-The compiler plugin should also be configured to run the Lombok annotation processor. With this configuration, entity classes processed by Lombok are then weaved by AspectJ compiler. Full setup can be found in the [Example04](https://github.com/kbss-cvut/jopa-examples/tree/master/example04-jopa-spring) `pom.xml` in the JOPA examples [repository](https://github.com/kbss-cvut/jopa-examples).
+The compiler plugin should also be configured to run the Lombok annotation processor. With this configuration, entity classes processed by Lombok are then weaved by AspectJ compiler.
+
+Full setup can be found in the [Example04](https://github.com/kbss-cvut/jopa-examples/tree/master/example04-jopa-spring) `pom.xml` in the JOPA examples [repository](https://github.com/kbss-cvut/jopa-examples). This example project demonstrates the ability to use Lombok-based JOPA entity classes both in application and test code.
 
 ## Lombok + AspectJ in IntelliJ IDEA
 
