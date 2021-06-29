@@ -11,3 +11,4 @@ Its main features are:
 
 Javadoc is available at the [KBSS portal](https://kbss.felk.cvut.cz/jenkins/job/jopa-stable/javadoc/index.html?overview-summary.html).
 
+Some common issues are discussed in the [FAQ](FAQ) section.
