@@ -22,6 +22,8 @@ public class Concept {
 
 This will load the number of comments of a `Concept` instance when it is loaded from the repository.
 
+Notice the variable `?this` - its value is populated automatically with the identifier of the instance for which the query is evaluated.
+
 See the integration tests for further examples.
 
 ### Supported Features
