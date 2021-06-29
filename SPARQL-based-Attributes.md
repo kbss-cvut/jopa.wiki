@@ -31,6 +31,7 @@ See the integration tests for further examples.
 * The attributes can be singular or plural and their type can be a basic type (`Integer`, `Date`, `String`), another managed type (an entity) or a collection thereof.
 * The attributes can be loaded eagerly or lazily, based on configuration in the `@Sparql` annotation.
 * Note that SPARQL-based attributes are read only, direct changes to their values will not be reflected in the repository.
+* Variable `this` in the queries represents the entity for which the query is evaluated. Its value is set automatically by JOPA to be the entity's identifier.
 
 ### TODO
 * Support for SPARQL result set mapping
