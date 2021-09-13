@@ -34,13 +34,13 @@ Nevertheless, a configuration supporting both these tools at the same time is po
 
 ## Lombok + AspectJ in Maven
 
-Besides the usual Lombok dependency, the AspectJ maven plugin (or its alternatives supporting Java 9 and later) needs to be configured to handle the Lomboked source files. The following POM snippet shows configuration of the AspectJ maven plugin based on [this](https://github.com/rzwitserloot/lombok/issues/995#issuecomment-421081283) comment on the corresponding Lombok issue.
+Besides the usual Lombok dependency, the AspectJ maven plugin needs to be configured to handle the Lomboked source files. The following POM snippet shows configuration of the AspectJ maven plugin based on [this](https://github.com/rzwitserloot/lombok/issues/995#issuecomment-421081283) comment on the corresponding Lombok issue.
 
 ```xml
 <plugin>
-    <groupId>com.nickwongdev</groupId>
+    <groupId>org.codehaus.mojo</groupId>
     <artifactId>aspectj-maven-plugin</artifactId>
-    <version>1.12.6</version>
+    <version>1.14.0</version>
     <configuration>
         <complianceLevel>${jdk.version}</complianceLevel>
         <source>${jdk.version}</source>
