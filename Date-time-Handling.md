@@ -9,9 +9,9 @@ Datetime values are stored as [`xsd:datetime`](http://books.xmlschemata.org/rela
 | Target type     | Transformation |
 | -------------   | -------------- |
 | `ZonedDateTime` | Native transformation `OffsetDateTime.toZonedDateTime` and `ZonedDateTime.toOffsetDateTime` are used. |
-| `LocalDateTime` | _System timezone offset_ is determined by JOPA and used to transform to/from `OffsetDateTime` |
-| `Instant`       | `Instant` is interpreted as timestamp at the UTC timezone. |
-| `java.util.Date`| Converted to `Instant`, i.e., interpreted  timestamp at the UTC timezone. |
+| `LocalDateTime` | _System timezone offset_ is determined by JOPA and used to transform to/from `OffsetDateTime`. |
+| `Instant`       | `Instant` is interpreted as a timestamp at the UTC timezone. |
+| `java.util.Date`| Converted to `Instant`, i.e., interpreted as a timestamp at the UTC timezone. |
 
 Saving the values works in the opposite direction - the value is first transformed to `OffsetDateTime` and then stored in an ISO 8601 format with offset.
 
