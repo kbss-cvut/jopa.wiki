@@ -92,7 +92,6 @@ Thus, AspectJ weaving has to be done either at compilation time or at load time.
 
 Since version [1.14.0](https://github.com/mojohaus/aspectj-maven-plugin/releases/tag/aspectj-maven-plugin-1.14.0), the AspectJ Maven plugin supports building projects with the latest JDK (9 - 16 for 1.14.0). To be sure JOPA is compatible with the latest JDK version, using version [0.17.1](https://github.com/kbss-cvut/jopa/releases/tag/v0.17.1) or newer is recommended.
 
-An example of using Java 11 when running a JOPA-based project can be found in the _java-11_ branch of the [jopa-examples](https://github.com/kbss-cvut/jopa-examples/tree/java-11) project.
 
 ### Load-time Weaving
 
