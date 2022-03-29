@@ -35,7 +35,7 @@ Both Java `Duration` and `Period` classes are mapped to [`xsd:duration`](http://
 
 Check out `DateTimeUtil` and `XsdTemporalMapper` in the new _datatype_ module for details on the implementation.
 
-## Breaking Changes?
+## Breaking Changes in 0.18.0?
 
 Note that while not strictly a breaking change, the new date/time handling may lead to values differing from the old implementation, which used `java.util.Date` and relied on the underlying repository API to transfer it to a suitable storage value. This mostly meant that `java.util.Date` values were interpreted with system local offset, as opposed to the UTC-based interpretation of the new implementation.
 
