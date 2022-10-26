@@ -43,4 +43,4 @@ The new implementation should be more faithful to the semantics of the date/time
 
 ### Breaking Change
 
-One potential breaking change is could appear when accessing temporal values via the unmapped properties (`@Properties`). Since the old implementation used `java.util.Date`, the values were loaded as such (or `Date.toString` for String-based usage). The new implementation will use `OffsetDateTime`|`OffsetTime`|`LocalDate` and its `toString` serialization (which is currently ISO-based).
+One potential breaking change could appear when accessing temporal values via the unmapped properties (`@Properties`). Since the old implementation used `java.util.Date`, the values were loaded as such (or `Date.toString` for String-based usage). The new implementation will use `OffsetDateTime`|`OffsetTime`|`LocalDate` and its `toString` serialization (which is currently ISO-based).
