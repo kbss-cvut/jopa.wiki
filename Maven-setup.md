@@ -19,7 +19,7 @@ Then, add one of the OntoDriver implementations:
     <groupId>cz.cvut.kbss.jopa</groupId>
     <artifactId>ontodriver-jena</artifactId>
     <!-- OR <artifactId>ontodriver-owlapi</artifactId> -->
-    <!-- OR <artifactId>ontodriver-sesame</artifactId> -->
+    <!-- OR <artifactId>ontodriver-rdf4j</artifactId> -->
 </dependency>
 ```
 
