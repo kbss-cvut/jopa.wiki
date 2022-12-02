@@ -25,7 +25,7 @@ See `SoqlQueryParserTest` for more examples.
 The following features are not implemented, yet:
 
 * Parentheses in the `WHERE` clause
-* `ASK`, `OPTIONAL`
+* `ASK`, `OPTIONAL`, `IN`
 * Aggregation functions besides `count` (furthermore, `count` works only for entities)
 * Complex joins
 * Projection of multiple entities or entity attributes -> currently, only an entity (or its count) can be projected from the query
