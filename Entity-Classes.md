@@ -1,4 +1,50 @@
-# Entity Classes
+## Mapping
+
+JOPA entities use mapping based on OWL, but RDFS ontologies can be just as easily mapped. The following table shows an overview of the mapping.
+
+| Ontology   | JOPA annotation | Field type |
+| ---------- | -------------- | ----------- |
+| OWL/RDFS Class  | `@OWLClass` | - |
+| Object property | `@OWLObjectProperty` | Another entity, `URI` |
+| Datatype property | `@OWLDataProperty` | Primitive type wrapper class, String, Date, Java 8 Datetime |
+| Annotation property | `@OWLAnnotationProperty` | Another entity, `URI`, Primitive type wrapper class, String, Date, Java 8 Datetime |
+
+Additionally, unmapped ontological data can be accessed using two special fields:
+
+- `@Types` - a set of ontological types besides the one mapped by `@OWLClass`.
+- `@Properties` - a map of property to set-of-values allowing to access properties not mapped by the above described explicit mapping.
+
+#### Example
+
+The following snippet shows all the above mentioned mapping features in one class.
+
+```java
+@OWLClass(iri = SKOS.CONCEPT)
+public class Term {
+  @Id
+  private URI id;
+
+  @OWLAnnotationProperty(iri = SKOS.PREF_LABEL)
+  private MultilingualString label;
+
+  @OWLAnnotationProperty(iri = SKOS.DEFINITION)
+  private MultilingualString definition;
+
+  @OWLObjectProperty(iri = SKOS.NARROWER)
+  private Set<Term> children;
+
+  @OWLDataProperty(iri = SKOS.NOTATION, simpleLiteral = true)
+  private Set<String> notations;
+
+  @Types
+  private Set<String> types;
+
+  @Properties
+  private Map<String, Set<String>> properties;
+
+}
+```
+
 
 ## Lifecycle Listeners
 
