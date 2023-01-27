@@ -7,9 +7,10 @@ The goal is to support as many features of JPQL as possible, but taking into acc
 ### Supported Features
 * `SELECT`, `DISTINCT`
 * Join by property path (`p.phone.number`)
-* `LIKE`, `AND`, `OR`, `NOT`
+* `LIKE`, `AND`, `OR`, `NOT`, `IN` (since **0.20.0**)
 * `ORDER BY`, `GROUP BY`
 * `COUNT` - on entity result, e.g. `SELECT COUNT(p) FROM Person p`
+* Comparison operators - `>`, `<`, `>=`, `<=`, `=`, `<>` (alternatively `!=`)
 
 **Simple examples:**
 * `SELECT p FROM Person p`
@@ -25,7 +26,7 @@ See `SoqlQueryParserTest` for more examples.
 The following features are not implemented, yet:
 
 * Parentheses in the `WHERE` clause
-* `ASK`, `OPTIONAL`, `IN`
+* `ASK`, `OPTIONAL`
 * Aggregation functions besides `count` (furthermore, `count` works only for entities)
 * Complex joins
 * Projection of multiple entities or entity attributes -> currently, only an entity (or its count) can be projected from the query
