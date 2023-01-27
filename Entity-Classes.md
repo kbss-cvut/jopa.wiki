@@ -1,3 +1,5 @@
+JOPA entity classes are much like JPA entity classes - they are regular POJO classes with some mapping annotations. The following sections provide more info about the mapping and other features related to entities.
+
 ## Mapping
 
 JOPA entities use mapping based on OWL, but RDFS ontologies can be just as easily mapped. The following table shows an overview of the mapping.
@@ -113,6 +115,8 @@ can be found there. In a nutshell, `PrePersist` and `PreRemove` are invoked befo
 `PreUpdate` and `PostUpdate` occur before and after new entity state has been merged into the underlying repository. Note that if the lifecycle listener modifies the state of the entity on which it was invoked (e.g. when setting provenance data on update), the listener is not invoked again. This is to prevent endless loops.
 
 `PostLoad` is invoked after the entity has been loaded into the persistence context. It also applies to query
-results. In case of lazily loaded attributes, the `PostLoad` will occur when the relationship is triggerred and the entity is loaded.
+results. In case of lazily loaded attributes, the `PostLoad` will occur when the relationship is triggered and the entity is loaded.
 
 All the lifecycle operations are cascaded.
+
+Note that `EntityManager` is not available in lifecycle callbacks and attempts to access it (e.g. via CDI in entities) are discouraged, as they may interfere with the entity processing logic.
