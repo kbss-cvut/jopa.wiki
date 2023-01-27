@@ -36,6 +36,10 @@ public class Term {
   @OWLDataProperty(iri = SKOS.NOTATION, simpleLiteral = true)
   private Set<String> notations;
 
+  @Inferred
+  @OWLObjectProperty(iri = SKOS.RELATED)
+  private Set<Term> related;
+
   @Types
   private Set<String> types;
 
@@ -44,6 +48,13 @@ public class Term {
 
 }
 ```
+
+## Inferred Attributes
+Entity attributes annotated with `@Inferred` can contain values inferred by the underlying repository's reasoner. The annotation has a parameter allowing you to specify whether explicit (asserted) property values should be included when the attribute value is loaded. By default, it is `true`. In the listing above, the `related` attribute will contain terms whose relatedness was asserted on the side of this term as well as those whose relatedness was asserted on their side (because `skos:related` is symmetric).
+
+Since JOPA **0.20.0**, inferred attribute values are editable. However, this editing has limits. Adding new values is always ok, but when a value is removed, a check is performed whether the value being removed is inferred or asserted. If it is inferred, an exception (`InferredAttributeModifiedException`) is thrown.
+
+Prior to JOPA **0.20.0**, attributes marked with `@Inferred` were always read only and any changes to their values (even adding a new value) resulted in an `InferredAttributeModifiedException`.
 
 
 ## Lifecycle Listeners
