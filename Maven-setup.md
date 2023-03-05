@@ -47,6 +47,7 @@ Thus, AspectJ weaving has to be done either at compilation time or at load time.
 <build>
    <plugins>
       <plugin>
+         <!-- Use <groupId>dev.aspectj</groupId> to be able to use the latest JDK -->
          <groupId>org.codehaus.mojo</groupId>
          <artifactId>aspectj-maven-plugin</artifactId>
          <configuration>
@@ -88,9 +89,13 @@ Thus, AspectJ weaving has to be done either at compilation time or at load time.
 </build>
 ```
 
-#### Java 9 and Beyond
+#### Java 9 to 11
 
-Since version [1.14.0](https://github.com/mojohaus/aspectj-maven-plugin/releases/tag/aspectj-maven-plugin-1.14.0), the AspectJ Maven plugin supports building projects with the latest JDK (9 - 16 for 1.14.0). To be sure JOPA is compatible with the latest JDK version, using version [0.17.1](https://github.com/kbss-cvut/jopa/releases/tag/v0.17.1) or newer is recommended.
+The latest version of the "official" AspectJ Maven plugin - [1.14.0](https://github.com/mojohaus/aspectj-maven-plugin/releases/tag/aspectj-maven-plugin-1.14.0) supports building projects with the JDK up to 16. To be sure JOPA is compatible with the latest JDK version, using version [0.17.1](https://github.com/kbss-cvut/jopa/releases/tag/v0.17.1) or newer is recommended.
+
+#### Java 17 and Later
+
+Unfortunately, the development of the AspectJ Maven plugin has lately been sporadic. The lead AspectJ developer has thus created a [fork of the plugin](https://github.com/dev-aspectj/aspectj-maven-plugin) and has been keeping it up to date with the latest AspectJ and JDK releases. It is thus highly recommended to switch to it.
 
 
 ### Load-time Weaving
@@ -101,7 +106,7 @@ The following snippets show how to set up load time weaving.
 
 Command line application (e.g. Spring Boot):
 ```sh
-java -javaagent:path/to/aspectj-weaver-1.9.1.jar -jar application.jar
+java -javaagent:path/to/aspectj-weaver-1.9.7.jar -jar application.jar
 ```
 
 Maven exec plugin:
@@ -115,7 +120,7 @@ Maven exec plugin:
                 <configuration>
                      <executable>java</executable>
                             <arguments>
-                                <argument>-javaagent:${user.home}/.m2/repository/org/aspectj/aspectjweaver/1.9.1/aspectjweaver-1.9.1.jar</argument>
+                                <argument>-javaagent:${user.home}/.m2/repository/org/aspectj/aspectjweaver/1.9.1/aspectjweaver-1.9.7.jar</argument>
                                 <argument>-classpath</argument>
                                 <classpath/>
                                 <argument>cz.cvut.kbss.jopa.example01.Example</argument>
@@ -134,7 +139,7 @@ Weaving tests with _maven-surefire-plugin_:
     <artifactId>maven-surefire-plugin</artifactId>
     <version>2.22.0</version>
     <configuration>
-        <argLine>-javaagent:${user.home}/.m2/repository/org/aspectj/aspectjweaver/1.9.1/aspectjweaver-1.9.1.jar</argLine>
+        <argLine>-javaagent:${user.home}/.m2/repository/org/aspectj/aspectjweaver/1.9.7/aspectjweaver-1.9.7.jar</argLine>
     </configuration>
 </plugin>
 ```
