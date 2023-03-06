@@ -58,6 +58,37 @@ Since JOPA **0.20.0**, inferred attribute values are editable. However, this edi
 
 Prior to JOPA **0.20.0**, attributes marked with `@Inferred` were always read only and any changes to their values (even adding a new value) resulted in an `InferredAttributeModifiedException`.
 
+## Java Enums
+
+Java enums can be mapped in three ways that are specified via the `@Enumerated` annotation:
+
+- `EnumType.STRING` (default) - uses the name of the enum constant as a string literal in the ontology. It is also used when no `@Enumerated` annotation is specified on an enum-valued attribute.
+- `EnumType.ORDINAL` - uses the ordinal value of the enum constant in the ontology (since **0.21.0**).
+- `EnumType.OBJECT_ONE_OF` - enum constants should be mapped to OWL individuals (RDF resources). This represents the `owl:ObjectOneOf` ([OWL 2 reference](https://www.w3.org/TR/owl2-syntax/), sec. 8.1.4)(since **0.21.0**).
+
+The string and ordinal enum types are used on attributes with `@OWLDataProperty` and `@OWLAnnotationProperty` mapping, ObjectOneOf are used on `@OWLObjectProperty` attributes. Here is a short example of an enum:
+
+```java
+public enum OwlPropertyType {
+
+    @Individual(iri = OWL.DATATYPE_PROPERTY)
+    DATATYPE_PROPERTY,
+    @Individual(iri = OWL.ANNOTATION_PROPERTY)
+    OBJECT_PROPERTY,
+    @Individual(iri = OWL.ANNOTATION_PROPERTY)
+    ANNOTATION_PROPERTY
+}
+```
+
+And its use in an entity:
+
+```java
+@Enumerated(EnumType.OBJECT_ONE_OF)
+@OWLObjectProperty(iri = "http://example.org/has-property-type")
+private OwlPropertyType objectOneOf;
+```
+
+
 
 ## Lifecycle Listeners
 
