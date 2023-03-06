@@ -62,11 +62,11 @@ Prior to JOPA **0.20.0**, attributes marked with `@Inferred` were always read on
 
 Java enums can be mapped in three ways that are specified via the `@Enumerated` annotation:
 
-- `EnumType.STRING` (default) - uses the name of the enum constant as a string literal in the ontology. It is also used when no `@Enumerated` annotation is specified on an enum-valued attribute.
-- `EnumType.ORDINAL` - uses the ordinal value of the enum constant in the ontology (since **0.21.0**).
-- `EnumType.OBJECT_ONE_OF` - enum constants should be mapped to OWL individuals (RDF resources). This represents the `owl:ObjectOneOf` ([OWL 2 reference](https://www.w3.org/TR/owl2-syntax/), sec. 8.1.4)(since **0.21.0**).
+- `EnumType.STRING` (default) - uses the name of the enum constant as a string literal in the repository. It is also used when no `@Enumerated` annotation is specified on an enum-valued attribute.
+- `EnumType.ORDINAL` - uses the ordinal value of the enum constant in the repository (since **0.21.0**).
+- `EnumType.OBJECT_ONE_OF` - enum constants are mapped to OWL individuals (RDF resources). This represents the `owl:ObjectOneOf` ([OWL 2 reference](https://www.w3.org/TR/owl2-syntax/), sec. 8.1.4)(since **0.21.0**).
 
-The string and ordinal enum types are used on attributes with `@OWLDataProperty` and `@OWLAnnotationProperty` mapping, ObjectOneOf are used on `@OWLObjectProperty` attributes. Here is a short example of an enum:
+The string and ordinal enum types are used on attributes with `@OWLDataProperty` and `@OWLAnnotationProperty` mapping, ObjectOneOf are used on `@OWLObjectProperty` attributes. Here is a short example of an enum mapped to OWL individuals:
 
 ```java
 public enum OwlPropertyType {
