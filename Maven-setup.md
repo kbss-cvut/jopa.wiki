@@ -41,14 +41,14 @@ Thus, AspectJ weaving has to be done either at compilation time or at load time.
 
 ### Compile-time Weaving
 
-[aspectj-maven-plugin](https://github.com/mojohaus/aspectj-maven-plugin) is used to weave entity classes at compile time. The following snippet shows how to set up the plugin to weave classes in `pom.xml`:
+[aspectj-maven-plugin](https://github.com/dev-aspectj/aspectj-maven-plugin) is used to weave entity classes at compile time. The following snippet shows how to set up the plugin to weave classes in `pom.xml`:
 
 ```xml
 <build>
    <plugins>
       <plugin>
-         <!-- Use <groupId>dev.aspectj</groupId> to be able to use the latest JDK -->
-         <groupId>org.codehaus.mojo</groupId>
+         <groupId>dev.aspectj</groupId>
+         <!-- <groupId>org.codehaus.mojo</groupId> could be used as well, but it does not support JDK 17+ -->
          <artifactId>aspectj-maven-plugin</artifactId>
          <configuration>
             <complianceLevel>1.8</complianceLevel>
@@ -91,16 +91,16 @@ Thus, AspectJ weaving has to be done either at compilation time or at load time.
 
 #### Java 9 to 11
 
-The latest version of the "official" AspectJ Maven plugin - [1.14.0](https://github.com/mojohaus/aspectj-maven-plugin/releases/tag/aspectj-maven-plugin-1.14.0) supports building projects with the JDK up to 16. To be sure JOPA is compatible with the latest JDK version, using version [0.17.1](https://github.com/kbss-cvut/jopa/releases/tag/v0.17.1) or newer is recommended.
+The latest version of the original MojoHaus AspectJ Maven plugin - [1.14.0](https://github.com/mojohaus/aspectj-maven-plugin/releases/tag/aspectj-maven-plugin-1.14.0) supports building projects with the JDK up to 16. To be sure JOPA is compatible with the latest JDK version, using version [0.17.1](https://github.com/kbss-cvut/jopa/releases/tag/v0.17.1) or newer is recommended.
 
 #### Java 17 and Later
 
-Unfortunately, the development of the AspectJ Maven plugin has lately been sporadic. The lead AspectJ developer has thus created a [fork of the plugin](https://github.com/dev-aspectj/aspectj-maven-plugin) and has been keeping it up to date with the latest AspectJ and JDK releases. It is thus highly recommended to switch to it.
+Unfortunately, the development of the MojoHaus AspectJ Maven plugin has lately been sporadic. The lead AspectJ developer has thus created a [fork of the plugin](https://github.com/dev-aspectj/aspectj-maven-plugin) and has been keeping it up to date with the latest AspectJ and JDK releases. It is thus highly recommended to switch to it.
 
 
 ### Load-time Weaving
 
-As of JOPA **0.10.5**, it is also possible to use [load-time weaving](https://www.eclipse.org/aspectj/doc/released/devguide/ltw.html) to weave JOPA aspects into project entities. This allows to work around the issue of _aspectj-maven-plugin_ not supporting Java 9 and later, because the AspectJ weaver is referenced directly, so a later version can be used (AspectJ supports Java 9 since version 1.9.0, version 1.9.1 supports also Java 10).
+As of JOPA **0.10.5**, it is also possible to use [load-time weaving](https://www.eclipse.org/aspectj/doc/released/devguide/ltw.html) to weave JOPA aspects into project entities.
 
 The following snippets show how to set up load time weaving.
 
@@ -120,7 +120,7 @@ Maven exec plugin:
                 <configuration>
                      <executable>java</executable>
                             <arguments>
-                                <argument>-javaagent:${user.home}/.m2/repository/org/aspectj/aspectjweaver/1.9.1/aspectjweaver-1.9.7.jar</argument>
+                                <argument>-javaagent:${user.home}/.m2/repository/org/aspectj/aspectjweaver/1.9.7/aspectjweaver-1.9.7.jar</argument>
                                 <argument>-classpath</argument>
                                 <classpath/>
                                 <argument>cz.cvut.kbss.jopa.example01.Example</argument>
@@ -143,3 +143,5 @@ Weaving tests with _maven-surefire-plugin_:
     </configuration>
 </plugin>
 ```
+
+Note that for [Java 16 and later](https://htmlpreview.github.io/?https://github.com/eclipse/org.aspectj/blob/master/docs/dist/doc/README-197.html), `--add-opens java.base/java.lang=ALL-UNNAMED` should be passed among JVM parameters.
