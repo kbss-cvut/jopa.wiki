@@ -7,10 +7,13 @@ The goal is to support as many features of JPQL as possible, but taking into acc
 ### Supported Features
 * `SELECT`, `DISTINCT`
 * Join by property path (`p.phone.number`)
-* `LIKE`, `AND`, `OR`, `NOT`, `IN` (since **0.20.0**)
+* `LIKE`, `AND`, `OR`, `NOT`, (since **0.20.0**) `IN`
 * `ORDER BY`, `GROUP BY`
 * `COUNT` - on entity result, e.g. `SELECT COUNT(p) FROM Person p`
 * Comparison operators - `>`, `<`, `>=`, `<=`, `=`, `<>` (alternatively `!=`)
+* (Since **0.22.0**) Functions on strings - `UPPER`, `LOWER`, `LENGTH`
+* (Since **0.22.0**) Functions on numbers - `ABS`, `CEIL`, `FLOOR`
+* (Since **0.22.0**) Selection by identifier
 
 **Simple examples:**
 * `SELECT p FROM Person p`
