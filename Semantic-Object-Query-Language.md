@@ -23,7 +23,7 @@ The goal is to support as many features of JPQL as possible, but taking into acc
 * `SELECT p FROM Person p WHERE p.phone.number = :phoneNumber`
 * `SELECT p FROM Person p WHERE p.age > :age ORDER BY p.age DESC`
 
-See `SoqlQueryParserTest` for more examples.
+See [`SoqlQueryParserTest`](https://github.com/kbss-cvut/jopa/blob/master/jopa-impl/src/test/java/cz/cvut/kbss/jopa/query/soql/SoqlQueryParserTest.java) for more examples.
 
 ### TODO
 The following features are not implemented, yet:
