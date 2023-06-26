@@ -1,5 +1,3 @@
-**Since 0.17.0**
-
 SPARQL-based entity attributes allow populating entity attributes with results of SPARQL queries without any additional effort. This can be useful, for example, to get relevant values without having to create new entities and relationships between them, or to load some aggregate data for an entity.
 
 #### Example
@@ -27,8 +25,6 @@ Notice the variable `?this` - its value is populated automatically with the iden
 See the integration tests for further examples.
 
 #### Referencing other entity attributes
-
-**Since 0.17.2**
 
 JOPA is able to automatically populate query variables referencing other entity attributes (besides `?this`). In the following example, the entity has a `key` attribute which represents the key of a report documenting an event on which a particular corrective measure is based. JOPA will automatically inject the value of the `event` attribute into the query, replacing the `?event` variable.
 
