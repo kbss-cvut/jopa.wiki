@@ -1,5 +1,3 @@
-_Since 0.14.0_
-
 The **Semantic Object Query Language** (**SOQL**) is an object query language analogous to [JPQL](https://en.wikipedia.org/wiki/Java_Persistence_Query_Language) (or [HQL](https://docs.jboss.org/hibernate/core/3.3/reference/en/html/queryhql.html)) designed for JOPA. Its main purpose is to simplify creation of queries over the object model managed by JOPA. SOQL queries are translated into SPARQL based on the metamodel and executed in a similar manner to the current support for SPARQL in JOPA.
 
 The goal is to support as many features of JPQL as possible, but taking into account the specifics of SPARQL and ontologies.
