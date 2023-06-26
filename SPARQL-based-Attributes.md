@@ -54,7 +54,7 @@ public class CorrectiveMeasure {
 * The attributes can be loaded eagerly or lazily, based on configuration in the `@Sparql` annotation.
 * Note that SPARQL-based attributes are read only, direct changes to their values will not be reflected in the repository.
 * Variable `this` in the queries represents the entity for which the query is evaluated. Its value is set automatically by JOPA to be the entity's identifier.
-* Referencing other attributes from the query via variables (since **0.17.2**).
+* Referencing other attributes from the query via variables.
 
 ### TODO
 * Support for SPARQL result set mapping
