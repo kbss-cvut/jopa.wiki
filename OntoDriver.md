@@ -60,11 +60,7 @@ The OWL API driver uses the _snapshot-based_ transaction isolation strategy, des
 
 ## RDF4J OntoDriver
 
-_**Note:** Since version **0.19.0**, the original Sesame driver has finally been renamed to RDF4J driver. The Sesame driver is now deprecated and will be removed in version 1.0.0. The Sesame driver is still present and all the following configuration still holds for it, just replace `rdf4j` with `sesame` in package and class names. It is however highly recommended to migrate to the RDF4J driver, as new features will not be added to the deprecated Sesame driver._
-
 Driver configuration parameters with explanation can be found in [`cz.cvut.kbss.ontodriver.rdf4j.config.Rdf4jOntoDriverProperties`](https://github.com/kbss-cvut/jopa/blob/master/ontodriver-rdf4j/src/main/java/cz/cvut/kbss/ontodriver/rdf4j/config/Rdf4jOntoDriverProperties.java). Mainly, it is about deciding whether an RDFS forward chaining rule-based reasoner should be used or not.
-
-Since version **0.13.0**, the implementation has switched from the deprecated `ForwardChainingRDFSInferencer` to the new `SchemaCachingRDFSInferencer`.
 
 Supported storages are:
 * In-memory - has to be configured via the `cz.cvut.kbss.ontodriver.rdf4j.use-volatile-storage` property.
@@ -72,16 +68,13 @@ Supported storages are:
 * RDF4J server repository - if a URL of remote RDF4J repository is specified, the driver will connect to it.
 
 #### Repository Configuration
-Since version 0.11.0 it is also possible to pass a path to a repository configuration file (usually TTL) to the driver. The content of this file is then used to configure the embedded storage (in-memory or local native). This way, a SPIN storage with custom rules can be created in memory or as a local native repository without starting a full-blown RDF4J server.
+It is also possible to pass a path to a repository configuration file (usually TTL) to the driver. The content of this file is then used to configure the embedded storage (in-memory or local native). This way, a SHACL or Lucene storage can be created in memory or as a local native repository without starting a full-blown RDF4J server, for example.
 To exploit this configuration, pass a path to the repository configuration file using the `cz.cvut.kbss.ontodriver.rdf4j.repository-config` property to the driver. The path may be relative or absolute (more is described in Javadoc to the `Rdf4jOntoDriverProperties` class). Examples of various repository configuration files can be found in the RDF4J GitHub repository - [https://github.com/eclipse/rdf4j/tree/master/core/repository/api/src/main/resources/org/eclipse/rdf4j/repository/config](https://github.com/eclipse/rdf4j/tree/master/core/repository/api/src/main/resources/org/eclipse/rdf4j/repository/config).
 
 The RDF4J driver uses the _read-committed_ transaction isolation strategy described above.
 
 #### Inference
 
-*Since 0.18.6*
-
-##### GraphDB 
 Since version 0.18.6, the RDF4J driver is able to recognize when it is connected to a [GraphDB](https://graphdb.ontotext.com/) repository (by checking for presence of internal GraphDB identifiers) and if so, adjust resolution of contexts for inferred statements. This is based on the fact that GraphDB uses a pseudo-context for accessing inferred statements. The driver thus augments contexts specified by the descriptors to include this implicit pseudo-context for statement loading.
 
 ##### Default Context for Inferred Statements
