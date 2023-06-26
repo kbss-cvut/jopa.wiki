@@ -1,6 +1,4 @@
-Date/time handling has been completely reworked in __0.18.0__ and is now based on the Java 8 date/time API.
-
-The following sections sum up the handling of temporal values.
+Date/time handling in JOPA is based on the Java 8 date/time API. The following sections sum up the handling of temporal values.
 
 ## Datetime
 
@@ -33,7 +31,7 @@ Both Java `Duration` and `Period` classes are mapped to [`xsd:duration`](http://
 
 ## Resources
 
-Check out `DateTimeUtil` and `XsdTemporalMapper` in the new _datatype_ module for details on the implementation.
+Check out `DateTimeUtil` and `XsdTemporalMapper` in the _datatype_ module for details on the implementation.
 
 ## Breaking Changes in [0.18.0](https://github.com/kbss-cvut/jopa/releases/tag/v0.18.0)?
 
