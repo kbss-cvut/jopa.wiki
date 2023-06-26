@@ -52,6 +52,7 @@ public class Term {
 ```
 
 ## Inferred Attributes
+
 Entity attributes annotated with `@Inferred` can contain values inferred by the underlying repository's reasoner. The annotation has a parameter allowing you to specify whether explicit (asserted) property values should be included when the attribute value is loaded. By default, it is `true`. In the listing above, the `related` attribute will contain terms whose relatedness was asserted on the side of this term as well as those whose relatedness was asserted on their side (because `skos:related` is symmetric).
 
 Since JOPA **0.20.0**, inferred attribute values are editable. However, this editing has limits. Adding new values is always ok, but when a value is removed, a check is performed whether the value being removed is inferred or asserted. If it is inferred, an exception (`InferredAttributeModifiedException`) is thrown.
@@ -71,12 +72,12 @@ The string and ordinal enum types are used on attributes with `@OWLDataProperty`
 ```java
 public enum OwlPropertyType {
 
-    @Individual(iri = OWL.DATATYPE_PROPERTY)
-    DATATYPE_PROPERTY,
-    @Individual(iri = OWL.ANNOTATION_PROPERTY)
-    OBJECT_PROPERTY,
-    @Individual(iri = OWL.ANNOTATION_PROPERTY)
-    ANNOTATION_PROPERTY
+  @Individual(iri = OWL.DATATYPE_PROPERTY)
+  DATATYPE_PROPERTY,
+  @Individual(iri = OWL.ANNOTATION_PROPERTY)
+  OBJECT_PROPERTY,
+  @Individual(iri = OWL.ANNOTATION_PROPERTY)
+  ANNOTATION_PROPERTY
 }
 ```
 
@@ -88,6 +89,54 @@ And its use in an entity:
 private OwlPropertyType objectOneOf;
 ```
 
+
+## Inheritance
+JOPA entity classes support three kinds of inheritance mapping:
+1. Mapped superclass
+2. Class-based
+3. Interface-based
+
+Note that in case of proper ontological inheritance (2. and 3.), JOPA expects the repository to contain data about the class hierarchy for polymorphism to fully work. For example, if the application asks for all instances of a superclass, the repository has to contain class assertions (asserted or inferred) of instances of its subclasses also instances of the superclass for them to be loaded. JOPA will not insert such statements. The repository must either infer them based on the ontological model, or the application must insert them explicitly (e.g., via the `@Types` field).
+
+### Mapped Superclass Inheritance
+
+Mapped superclasses (annotated with `@MappedSuperclass`) can be used to group attributes that should be shared by other entity classes in the model. However, a mapped superclass has no identity in the underlying ontology, as it is not mapped to any ontological classes. It is more of a technical device.
+
+### Class-based Inheritance
+
+Class-based inheritance uses classical Java class inheritance. In case of an object model, it means that a class mapped to an ontological class is extended by another class mapped to an ontological class. The goals is to replicate the relationships between classes from the ontology on the object model level.
+
+### Interface-based Inheritance
+
+Interface-based inheritance allows to work around Java's restriction of single class inheritance. Conceptual models often use multiple inheritance to represent the reality of the underlying domain. Since Java allows one class to implement multiple interfaces, JOPA uses this to support this mapping. To use it, declare an interface, annotate it with `@OWLClass` for class mapping and declare getters/setters in the interface, annotated with property mapping annotations (`@OWLDataProperty` etc.) - it does not make a difference if getters or setters are annotated. Implementing classes then need to declare corresponding fields. These need not be annotated, since the mapping is taken from the interface.
+
+For example:
+```java
+@OWLClass(iri = "ex:SocialBeing")
+interface Person {
+  @OWLDataProperty(iri = "foaf:firstName")
+  String getFirstName();
+  @OWLDataProperty(iri = "foaf:familyName")
+  String getLastName();
+}
+
+@OWLClass(iri = "ex:Customer")
+interface Customer {
+  @OWLDataProperty(iri = "ex:customerIdentifier")
+  void setCustomerId(Integer customerId);
+}
+
+@OWLClass(iri = "ex:PersonCustomer")
+class PersonCustomer implements Person, Customer {
+  @Id
+  private URI id;
+  private String firstName;
+  private String lastName;
+  private Integer customerId;
+
+  // Implement inherited getters and setters.
+```
+See the [thesis](https://dspace.cvut.cz/handle/10467/109255?locale-attribute=en) by Bc. Jan Kolovecký who implemented multiple inheritance in JOPA.
 
 
 ## Lifecycle Listeners
