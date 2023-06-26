@@ -1,7 +1,3 @@
-*Note that named graph handling has changed in version **0.16.0** The following describes the current behavior.*
-
-*Note that named graph handling has changed in version **0.13.0**. The following describes the current behavior.*
-
 RDF named graphs (called *contexts* in JOPA API) allow to partition the storage into logical, uniquely identified collections of data.
 
 JOPA supports named graphs via [descriptors](https://kbss.felk.cvut.cz/jenkins/view/JOPA/job/jopa-stable/javadoc/cz/cvut/kbss/jopa/model/descriptors/Descriptor.html) which can be passed to various `EntityManager` operations. These descriptors can specify the contexts (named graphs) of the relevant entity and (optionally) customize the contexts used for its attributes or referenced entities.
