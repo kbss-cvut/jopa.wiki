@@ -1,5 +1,3 @@
-Since JOPA **0.15.0**
-
 Multilingual string attributes allow JOPA object model to access language tagged string values ([RDF `langString`](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal) datatype).
 
 This support consist of two important classes on JOPA and OntoDriver level
