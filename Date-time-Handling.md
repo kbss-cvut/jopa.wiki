@@ -32,13 +32,3 @@ Both Java `Duration` and `Period` classes are mapped to [`xsd:duration`](http://
 ## Resources
 
 Check out `DateTimeUtil` and `XsdTemporalMapper` in the _datatype_ module for details on the implementation.
-
-## Breaking Changes in [0.18.0](https://github.com/kbss-cvut/jopa/releases/tag/v0.18.0)?
-
-Note that while not strictly a breaking change, the new date/time handling may lead to values differing from the old implementation, which used `java.util.Date` and relied on the underlying repository API to transfer it to a suitable storage value. This mostly meant that `java.util.Date` values were interpreted with system local offset, as opposed to the UTC-based interpretation of the new implementation.
-
-The new implementation should be more faithful to the semantics of the date/time classes in Java.
-
-### Breaking Change
-
-One potential breaking change could appear when accessing temporal values via the unmapped properties (`@Properties`). Since the old implementation used `java.util.Date`, the values were loaded as such (or `Date.toString` for String-based usage). The new implementation will use `OffsetDateTime`|`OffsetTime`|`LocalDate` and its `toString` serialization (which is currently ISO-based).
