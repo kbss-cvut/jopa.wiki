@@ -1,5 +1,3 @@
-_Since 0.17.0_
-
 The Semantic Criteria API is a programmatic query API based on JPA's Criteria API. It internally translates to [SOQL](https://github.com/kbss-cvut/jopa/wiki/Semantic-Object-Query-Language), so its functionality is currently slightly limited.
 
 Nevertheless, it allows one to dynamically create type-safe queries, utilizing the entity metamodel created by JOPA.
