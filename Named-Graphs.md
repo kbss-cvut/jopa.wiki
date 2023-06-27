@@ -40,7 +40,7 @@ Notice where the property assertion is stored this time - in the context of the 
 Descriptors can be used recursively, so a descriptor can be set as an attribute descriptor of itself. This can be handy for recursive structures like *composites*.
 
 ### Object Property Collections
-Object property collections have a special descriptor - [ObjectPropertyCollectionDescriptor](https://kbss.felk.cvut.cz/jenkins/view/JOPA/job/jopa-stable/javadoc/cz/cvut/kbss/jopa/model/descriptors/ObjectPropertyCollectionDescriptor.html). This is necessary to be able to provide a descriptor for the actual elements of the collection.
+Object property collections have a special descriptor - [ObjectPropertyCollectionDescriptor](https://kbss.felk.cvut.cz/jenkins/job/jopa-stable/javadoc/cz/cvut/kbss/jopa/model/descriptors/ObjectPropertyCollectionDescriptor.html). This is necessary to be able to provide a descriptor for the actual elements of the collection.
 
 ### Plural Contexts
 Since version **0.16.0**, it is possible to specify multiple contexts for a descriptor or any of its attributes. However, this can be used only for retrieval operations, where a union of these contexts is used to get data. This can be useful when data are stored in a set of named graphs and the application does not know concrete context for a particular entity, but it cannot use the default context to prevent data conflicts.
