@@ -49,3 +49,56 @@ descriptor.addAttributeContext(em.getMetamodel().entity(UserGroup.class).getAttr
 final Descriptor descriptor = new EntityDescriptor(URI.create(StaticContexts.USER_GROUPS));
 descriptor.addAttributeContext(UserGroup_.members, null);
 ```
+
+## Generator
+
+There is a generator of static metamodels in JOPA. This generator uses Java [annotation processing](https://docs.oracle.com/javase/8/docs/api/javax/annotation/processing/Processor.html) and thus can be used in two ways:
+
+1. As annotation processor
+2. Via the JOPA Maven plugin
+
+### Annotation Processor
+
+The [`ModelGenProcessor`](https://kbss.felk.cvut.cz/jenkins/job/jopa-stable/javadoc/cz/cvut/kbss/jopa/modelgen/ModelGenProcessor.html) can be used directly as a Java annotation processor, for example, via the Maven Compiler plugin:
+```xml
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-compiler-plugin</artifactId>
+  <configuration>
+    <annotationProcessors>
+      <annotationProcessor>
+        cz.cvut.kbss.jopa.modelgen.ModelGenProcessor
+      </annotationProcessor>
+    </annotationProcessors>
+    <annotationProcessorPaths>
+      <annotationProcessorPath>
+        <groupId>cz.cvut.kbss.jopa</groupId>
+        <artifactId>modelgen</artifactId>
+      </annotationProcessorPath>
+    </annotationProcessorPaths>
+  </configuration>
+</plugin>
+```
+### Maven Plugin
+The static metamodel generator is also integrate into the JOPA Maven plugin. The following snippet show a typical configuration:
+```xml
+<plugin>
+  <groupId>cz.cvut.kbss.jopa</groupId>
+  <artifactId>jopa-maven-plugin</artifactId>
+  <executions>
+    <execution>
+      <id>generate-static-metamodel</id>
+      <phase>generate-sources</phase>
+      <goals>
+        <goal>modelgen</goal>
+      </goals>
+      <configuration>
+        <source-package>cz.cvut.kbss.termit.model</source-package>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+```
+The `source-package` parameter specifies where the generator should look for entity classes to process.
+
+See the [thesis](https://dspace.cvut.cz/handle/10467/108673?locale-attribute=en) by Benjamin Rodr who implemented the static metamodel generator in JOPA for details.
