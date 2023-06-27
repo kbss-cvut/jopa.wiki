@@ -78,3 +78,11 @@ assert wSquare.getLabel() == "Václavské náměstí";
 
 # Inference
 
+On more feature that can be configured via descriptors is inference. More specifically, if an attribute is marked as potentially containing inferred values (via the `@Inferred` annotation), a descriptor can be used to disable loading inferred values for the attribute.
+
+```java
+Descriptor d = new EntityDescriptor().disableInference();
+Monument wSquare = em.find(Monument.class, URI.create("https://dbpedia.org/page/Wenceslas_Square"), d);
+```
+
+The instance will be loaded with asserted data only.
