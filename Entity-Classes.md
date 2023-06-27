@@ -136,7 +136,7 @@ class PersonCustomer implements Person, Customer {
 
   // Implement inherited getters and setters.
 ```
-See the [thesis](https://dspace.cvut.cz/handle/10467/109255?locale-attribute=en) by Bc. Jan Kolovecký who implemented multiple inheritance in JOPA.
+See the [thesis](https://dspace.cvut.cz/handle/10467/109255?locale-attribute=en) by Bc. Jan Kolovecký who implemented multiple inheritance in JOPA for details.
 
 
 ## Lifecycle Listeners
