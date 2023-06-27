@@ -1,38 +1,26 @@
 Static metamodel works analogously to [JPA static metamodel](https://hibernate.org/orm/tooling/). It is a set of classes with public static constants representing the metamodel attributes of the corresponding entity class. The following snippet shows an example entity class and the corresponding static metamodel class:
 
 ```java
-public class UserAccount {
+@OWLClass(iri = "sioc:Usergroup")
+public class UserGroup extends AccessControlAgent {
+
   @Id
   private URI uri;
 
   @ParticipationConstraints(nonEmpty = true)
-  @OWLDataProperty(iri = "foaf:firstName")
-  String firstName;
+  @OWLAnnotationProperty(iri = "dc:title")
+  private String label;
 
-  @ParticipationConstraints(nonEmpty = true)
-  @OWLDataProperty(iri = "foaf:surname")
-  String lastName;
-
-  @ParticipationConstraints(nonEmpty = true)
-  @OWLDataProperty(iri = "foaf:accountName")
-  String username;
-
-  @OWLDataProperty(iri = "ex:password")
-  private String password;
-
-  @Types
-  Set<String> types;
+  @OWLObjectProperty(iri = "sioc:has_member", fetch = FetchType.EAGER)
+  private Set<User> members;
 }
 
-@StaticMetamodel(UserAccount.class)
-public abstract class UserAccount_ {
+@StaticMetamodel(UserGroup.class)
+public abstract class UserGroup_ {
 
-  public static volatile Identifier<UserAccount, URI> uri;
-  public static volatile SingularAttribute<UserAccount, String> firstName;
-  public static volatile SingularAttribute<UserAccount, String> lastName;
-  public static volatile SingularAttribute<UserAccount, String> username;
-  public static volatile SingularAttribute<UserAccount, String> password;
-  public static volatile TypesSpecification<UserAccount, String> types;
+  public static volatile Identifier<UserGroup, URI> uri;
+  public static volatile SingularAttribute<UserGroup, String> label;
+  public static volatile SetAttribute<UserGroup, User> members;
 }
 ```
 Static metamodel is populated by the persistence unit on its startup and can be used to prevent runtime errors when referencing metamodel elements (typos in attribute names) mainly in two scenarios in JOPA:
