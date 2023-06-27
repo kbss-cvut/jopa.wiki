@@ -5,7 +5,7 @@ The following table lists the currently supported query hints:
 
 | Hint | Explanation | Support | Version |
 | :--- | :---------- | :------ | :-----: |
-| `cz.cvut.kbss.jopa.query.disableInference` | Allows disabling inference for execution of a query. | OntoDriver OWLAPI, RDF4J | 0.19.0 |
+| `cz.cvut.kbss.jopa.query.disableInference` | Allows disabling inference for execution of a query. Note that for typed queries loading entities, this will also apply to the loaded entities. | OntoDriver OWLAPI, RDF4J | 0.19.0 |
 | `cz.cvut.kbss.jopa.query.targetOntology` | Specifies target of query execution. Possible values are `CENTRAL` and `TRANSACTIONAL`. `CENTRAL` means that only committed changes are visible to the query, `TRANSACTIONAL` will also include changes pending in the current transaction. | OnoDriver Jena, OWLAPI | 1.0.0 |
 
 See class `cz.cvut.kbss.jopa.query.QueryHints` for declaration of individual query hints.
