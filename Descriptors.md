@@ -54,3 +54,27 @@ Notice where the property assertion is stored this time - in the context of the 
 ## Plural Contexts
 It is possible to specify multiple contexts for a descriptor or any of its attributes. However, this can be used only for retrieval operations, where a union of these contexts is used to get data. This can be useful when data are stored in a set of named graphs and the application does not know concrete context for a particular entity, but it cannot use the default context to prevent data conflicts.
 For write operations (persist, update), at most one context can be specified. If multiple are encountered, an `AmbiguousContextException` is thrown.
+
+
+# Language
+
+Descriptors can also be used to override the persistence unit-wide language configuration (`cz.cvut.jopa.lang`). This allows configuration of string-valued attributes loading and saving. Once again, setting the value on a root descriptor applies to all descriptors it references unless overridden.
+
+Let's say we have the persistence unit configured to use English as the default string language (quite common setting). Suppose we have an entity class describing historical monuments and the following data about Wenceslas Square in Prague (in Turtle syntax):
+
+```
+<https://dbpedia.org/page/Wenceslas_Square> a <http://dbpedia.org/ontology/Place> ;
+  rdfs:label "Wenceslas Square"@en , "Václavské náměstí"@cs .
+```
+
+Now, creating a descriptor and setting its language to Czech (or even just the label attribute) will ensure that JOPA will load the instance with the Czech label in this case
+
+```java
+Descriptor d = new EntityDescriptor().setLanguage("cs");
+Monument wSquare = em.find(Monument.class, URI.create("https://dbpedia.org/page/Wenceslas_Square"), d);
+assert wSquare.getLabel() == "Václavské náměstí";
+```
+
+
+# Inference
+
