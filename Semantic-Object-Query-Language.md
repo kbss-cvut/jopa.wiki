@@ -23,7 +23,7 @@ The goal is to support as many features of JPQL as possible, but taking into acc
 * `SELECT p FROM Person p WHERE p.age > :age ORDER BY p.age DESC`
 * `SELECT p FROM Person p WHERE p.username IN :authorizedUsers`
 * `SELECT p FROM Person p WHERE :adminType MEMBER OF p.types`
-* `SELECT t FROM Term t WHERE LANG(t.label) IN :supportedLanguages`
+* `SELECT t FROM Term t WHERE LANG(t.label) = :uiLanguage`
 
 See [`SoqlQueryParserTest`](https://github.com/kbss-cvut/jopa/blob/master/jopa-impl/src/test/java/cz/cvut/kbss/jopa/query/soql/SoqlQueryParserTest.java) for more examples.
 
