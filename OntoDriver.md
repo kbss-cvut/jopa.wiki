@@ -2,19 +2,6 @@ OntoDriver is a data access layer used by JOPA. Splitting storage access and the
 
 This page gives an overview of setting up the persistence and some basic insight into the configuration of the particular OntoDriver implementations.
 
-## Persistence Setup
-
-Initializing persistence is done by calling the `Persistence.createEntityManagerFactory()` method with appropriate properties. There are several required parameters:
-
-| Parameter | Explanation |
-|---------- | ------------|
-| `cz.cvut.jopa.scanPackage` | The package in which entity declarations reside. |
-| `javax.persistence.provider` | This is mostly a legacy of JOPA's resemblance to JPA. Use `cz.cvut.kbss.jopa.model.JOPAPersistenceProvider` for JOPA. |
-| `cz.cvut.jopa.dataSource.class` | `DataSource` implementation to use. This is how the OntoDriver implementation is specified. Each of the drivers has a dedicated `DataSource` implementation class. |
-| `cz.cvut.jopa.ontology.physicalURI` | Physical URI of the storage. This can be a remote RDF4J repository URL, a folder for Jena TDB or an OWL file location. A physical URI is required also for in-memory storage. However, its value is not important in this case. |
-
-JOPA no longer requires a logical ontology IRI, since a) RDF4J and Jena don't need it for RDF access and b) OWLAPI also supports anonymous ontologies, so it is not strictly speaking required to specify a logical IRI.
-
 ## OntoDriver Configuration
 
 Common OntoDriver configuration parameters can be found, together with their explanation, in class [`cz.cvut.kbss.ontodriver.config.OntoDriverProperties`](https://github.com/kbss-cvut/jopa/blob/master/ontodriver-api/src/main/java/cz/cvut/kbss/ontodriver/config/OntoDriverProperties.java).
