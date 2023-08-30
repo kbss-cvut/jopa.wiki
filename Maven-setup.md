@@ -41,7 +41,7 @@ Thus, AspectJ weaving has to be done either at compilation time or at load time.
 
 ### Compile-time Weaving
 
-[aspectj-maven-plugin](https://github.com/dev-aspectj/aspectj-maven-plugin) is used to weave entity classes at compile time. The following snippet shows how to set up the plugin to weave classes in `pom.xml`:
+The [AspectJ Maven plugin](https://github.com/dev-aspectj/aspectj-maven-plugin) is used to weave entity classes at compile time. The following snippet shows how to set up the plugin to weave classes in `pom.xml`:
 
 ```xml
 <build>
@@ -51,9 +51,9 @@ Thus, AspectJ weaving has to be done either at compilation time or at load time.
          <!-- <groupId>org.codehaus.mojo</groupId> could be used as well, but it does not support JDK 17+ -->
          <artifactId>aspectj-maven-plugin</artifactId>
          <configuration>
-            <complianceLevel>1.8</complianceLevel>
-            <source>1.8</source>
-            <target>1.8</target>
+            <complianceLevel>11</complianceLevel>
+            <source>11</source>
+            <target>11</target>
             <aspectLibraries>
                <aspectLibrary>
                   <!-- This specifies where the aspects are -->
@@ -63,39 +63,38 @@ Thus, AspectJ weaving has to be done either at compilation time or at load time.
             </aspectLibraries>
          </configuration>
          <dependencies>
-            <dependency>
-               <groupId>org.aspectj</groupId>
-               <artifactId>aspectjtools</artifactId>
-            </dependency>
-            <dependency>
-               <groupId>org.aspectj</groupId>
-               <artifactId>aspectjrt</artifactId>
-            </dependency>
-          </dependencies>
-          <executions>
-             <execution>
-                <phase>process-classes</phase>
-                <goals>
-                   <!-- use this goal to weave all your main classes -->
-                   <goal>compile</goal>
-                   <!-- use this goal to weave all your test classes -->
-                   <goal>test-compile</goal>
-                </goals>
+           <dependency>
+             <groupId>org.aspectj</groupId>
+             <artifactId>aspectjtools</artifactId>
+           </dependency>
+         </dependencies>
+         <executions>
+           <execution>
+             <id>compile</id>
+             <phase>process-classes</phase>
+             <goals>
+               <!-- use this goal to weave source classes -->
+               <goal>compile</goal>
+             </goals>
              </execution>
-          </executions>
+             <execution>
+               <!-- Split into two executions to ensure AJC runs AFTER regular compile in tests as well -->
+               <!-- This is necessary if there are entity classes declared in test sources -->
+               <id>test-compile</id>
+               <phase>process-test-classes</phase>
+               <goals>
+                 <!-- use this goal to weave test classes -->
+                 <goal>test-compile</goal>
+               </goals>
+             </execution>
+           </executions>
        </plugin>
        <!-- other plugins -->
    </plugins>
 </build>
 ```
 
-#### Java 9 to 11
-
-The latest version of the original MojoHaus AspectJ Maven plugin - [1.14.0](https://github.com/mojohaus/aspectj-maven-plugin/releases/tag/aspectj-maven-plugin-1.14.0) supports building projects with the JDK up to 16. To be sure JOPA is compatible with the latest JDK version, using version [0.17.1](https://github.com/kbss-cvut/jopa/releases/tag/v0.17.1) or newer is recommended.
-
-#### Java 17 and Later
-
-Unfortunately, the development of the MojoHaus AspectJ Maven plugin has lately been sporadic. The lead AspectJ developer has thus created a [fork of the plugin](https://github.com/dev-aspectj/aspectj-maven-plugin) and has been keeping it up to date with the latest AspectJ and JDK releases. It is thus highly recommended to switch to it.
+Note that it is highly recommended to use the AspectJ Maven plugin with groupId [`dev.aspect`](https://github.com/dev-aspectj/aspectj-maven-plugin). The original [MojoHaus AspectJ Maven plugin](https://github.com/mojohaus/aspectj-maven-plugin/) is no longer maintained and does no support Java 17 and later.
 
 
 ### Load-time Weaving
@@ -106,21 +105,21 @@ The following snippets show how to set up load time weaving.
 
 Command line application (e.g. Spring Boot):
 ```sh
-java -javaagent:path/to/aspectj-weaver-1.9.7.jar -jar application.jar
+java -javaagent:path/to/aspectj-weaver-1.9.20.jar -jar application.jar
 ```
 
 Maven exec plugin:
 ```xml
-<groupId>org.codehaus.mojo</groupId>
+<groupId>dev.aspectj</groupId>
     <artifactId>exec-maven-plugin</artifactId>
-        <version>1.4.0</version>
+        <version>1.13.1</version>
         <executions>
             <execution>
                 <id>default-cli</id>
                 <configuration>
                      <executable>java</executable>
                             <arguments>
-                                <argument>-javaagent:${user.home}/.m2/repository/org/aspectj/aspectjweaver/1.9.7/aspectjweaver-1.9.7.jar</argument>
+                                <argument>-javaagent:${user.home}/.m2/repository/org/aspectj/aspectjweaver/1.9.20/aspectjweaver-1.9.20.jar</argument>
                                 <argument>-classpath</argument>
                                 <classpath/>
                                 <argument>cz.cvut.kbss.jopa.example01.Example</argument>
@@ -139,7 +138,7 @@ Weaving tests with _maven-surefire-plugin_:
     <artifactId>maven-surefire-plugin</artifactId>
     <version>2.22.0</version>
     <configuration>
-        <argLine>-javaagent:${user.home}/.m2/repository/org/aspectj/aspectjweaver/1.9.7/aspectjweaver-1.9.7.jar</argLine>
+        <argLine>-javaagent:${user.home}/.m2/repository/org/aspectj/aspectjweaver/1.9.20/aspectjweaver-1.9.20.jar</argLine>
     </configuration>
 </plugin>
 ```
