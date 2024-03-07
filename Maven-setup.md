@@ -23,6 +23,25 @@ Then, add one of the OntoDriver implementations:
 </dependency>
 ```
 
+## Snapshots
+
+Occasionally, pre-release snapshots of JOPA are published. This happens mainly for large features or major releases that may bring breaking changes and need some beta-testing before the actual release. These snapshots are published at the Maven central snapshot repository and via [GitHub packages](https://github.com/orgs/kbss-cvut/packages?repo_name=jopa). To use either of them, a corresponding repository needs to be [registered in the application's `pom.xml`](https://maven.apache.org/guides/mini/guide-multiple-repositories.html). For example:
+
+```xml
+<repository>
+  <id>central-snapshots</id>
+  <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+  <releases>
+    <enabled>false</enabled>
+  </releases>
+  <snapshots>
+    <enabled>true</enabled>
+  </snapshots>
+</repository>
+```
+
+Note that to use a snapshot version of the JOPA Maven plugin, the snapshot repository needs to be registered also under `pluginRepositories`. Use `https://maven.pkg.github.com/kbss-cvut/jopa` as repository URL for the GitHub package repository.
+
 ## AspectJ
 JOPA uses AspectJ aspects to get notified of calls to entity getters and setters. The _getter aspect_ is important for lazy loading support. The _setter aspect_ allows JOPA to track transactional changes to entities. 
 
