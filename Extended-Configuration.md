@@ -2,7 +2,7 @@ Besides the basic required configuration, JOPA provides additional configuration
 
 | Property | Description |
 | :------- | :---------- |
-| `cz.cvut.jopa.lang` | Default language for saving/loading strings. |
+| `cz.cvut.jopa.lang` | Default language for saving/loading strings. If not set, String attribute values are stored as RDF [_simple literals_](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal), i.e., strings without language tag. |
 | `cz.cvut.jopa.cache.enable` | Whether the second level cache should be used. Defaults to `true` . |
 | `cz.cvut.jopa.scanPackage` | Where the entity classes are located. |
 | `cz.cvut.jopa.cache.ttl` | Cached entity time to live for the TTL cache implementation. In seconds. |
