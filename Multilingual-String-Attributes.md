@@ -22,7 +22,7 @@ Maps to four `Axiom` instances:
 final Axiom<NamedResource> classAssertion // = ex:a a ex:ClassA 
 final Axiom<LangString> enLabel // = ex:a rdfs:label "Building"@en
 final Axiom<LangString> csLabel // = ex:a rdfs:label "Budova"@cs 
-final Axiom<LangString> deLabel // = ex:a rdfs:label "Bau, der"@en
+final Axiom<LangString> deLabel // = ex:a rdfs:label "Bau, der"@de
 ```
 
 #### Object Model
