@@ -1,10 +1,14 @@
-Multilingual string attributes allow JOPA object model to access language tagged string values ([RDF `langString`](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal) datatype).
+RDF allows string to be language tagged (using the [RDF `langString`](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal) datatype), thus simplifying application internationalization.
 
-This support consist of two important classes on JOPA and OntoDriver level
-* `LangString` represents a string with language tag on the OntoDriver API level. That is, RDF `langString` values like `"test"@en` will be represented by a [`LangString`](https://kbss.felk.cvut.cz/jenkins/view/Java%20Tools/job/jopa-stable/javadoc/cz/cvut/kbss/ontodriver/model/LangString.html) instance.
-* `MultilingualString` represents all available translations of a string value on the object model level in JOPA. In short, multiple `LangString` values (of a single property) are mapped into a single [`MultilingualString`](https://kbss.felk.cvut.cz/jenkins/view/Java%20Tools/job/jopa-stable/javadoc/cz/cvut/kbss/jopa/model/MultilingualString.html) instance.
+On the repository access level, language tagged strings are represented by the `LangString` class. An RDF `langString` values like `"test"@en` will thus be represented by a [`LangString`](https://kbss.felk.cvut.cz/jenkins/view/Java%20Tools/job/jopa-stable/javadoc/cz/cvut/kbss/ontodriver/model/LangString.html) instance.
 
-Probably the best way to illustrate how this support works is by an example, so here's one.
+JOPA itself works with language tagged strings in multiple ways. First, it allows to set a persistence unit-level language (using the `cz.cvut.jopa.lang` config parameter) that will be used for all `String`-valued attributes. This global setting can be overridden on attribute level by specifying the `simpleLiteral` attribute or on instance level by using a descriptor. If the global language is not configured, all `String`-valued attribute values are stored as RDF simple literals (i.e., strings without language).
+
+JOPA also supports working with multilingual strings, i.e. translations of the same value in multiple languages.
+
+Multilingual string attributes allow JOPA object model to access language tagged string values ([RDF `langString`](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal) datatype). These are represented on object model level by the [`MultilingualString`](https://kbss.felk.cvut.cz/jenkins/view/Java%20Tools/job/jopa-stable/javadoc/cz/cvut/kbss/jopa/model/MultilingualString.html) class.
+
+Probably the best way to illustrate how language tagged strings support works is by an example, so here's one.
 
 ## Example
 
@@ -47,7 +51,9 @@ final ClassA a;
 
 Multilingual strings are supported both as annotation and data property values.
 
-## Plural Attribute Mapping
+Another example illustrating also the persistence unit level language setting can be found in the [Strings and languages](https://github.com/kbss-cvut/jopa-examples/tree/master/example10-strings-languages) demo.
+
+## Plural Multilingual String Attribute Mapping
 
 Multilingual strings can be also used as values of plural attributes. However, in that case, it is impossible to determine which translations are supposed to be part of the same value (unless a _sequence_ is used to structure the values). Because of this, JOPA will, when loading such attribute values, try to 'fill' translations from the beginning. That is, it will find the first `MultilingualString` instance **not** containing translation in the language being currently processed and add the value to it. If none is found, a new `MultilingualString` instance is created and added to the target collection.
 
