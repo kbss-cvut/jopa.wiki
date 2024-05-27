@@ -1,4 +1,4 @@
-# JOPA with Lombok
+**Note:** This applies to JOPA prior to version **2.0.0**. Since this version, JOPA works with Lombok just fine.
 
 [Lombok](https://projectlombok.org/) is a library for generating boilerplate code like getters/setters, equals/hashCode, toString, constructors and other commonly defined methods. This makes it quite useful for making object model classes more succinct. For example, a JOPA entity using Lombok to generate getters, setters, the default no-arg constructor, equals/hashCode and toString may look something like this:
 
@@ -27,7 +27,7 @@ public class Student implements Serializable {
 }
 ```
 
-However, Lombok is an annotation processor and it has been quite problematic to get it working with AspectJ weaving required by JOPA.
+However, Lombok is an annotation processor, and it has been quite problematic to get it working with AspectJ weaving required by JOPA.
 
 Nevertheless, a configuration supporting both these tools at the same time is possible (at least with Maven and in IntelliJ IDEA).
 
