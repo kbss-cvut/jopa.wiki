@@ -8,7 +8,7 @@ Nevertheless, it allows one to dynamically create type-safe queries, utilizing t
 EntityManager em = // get an EntityManager instance
 CriteriaBuilder cb = em.getCriteriaBuilder();
 CriteriaQuery<Integer> query = cb.createQuery(Integer.class);
-Root<OWLClassA> root = query.from(Concept.class);
+Root<Concept> root = query.from(Concept.class);
 query.select(cb.count(root));
 final Integer result = getEntityManager().createQuery(query).getSingleResult();
 ```
