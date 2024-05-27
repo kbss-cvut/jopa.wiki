@@ -51,6 +51,10 @@ public class Term {
 }
 ```
 
+## Plural Attributes
+
+Plural attributes are never null when loaded by JOPA. If there are not values for them, empty collections are returned.
+
 ## Inferred Attributes
 
 Entity attributes annotated with `@Inferred` can contain values inferred by the underlying repository's reasoner. The annotation has a parameter allowing you to specify whether explicit (asserted) property values should be included when the attribute value is loaded. By default, it is `true`. In the listing above, the `related` attribute will contain terms whose relatedness was asserted on the side of this term as well as those whose relatedness was asserted on their side (because `skos:related` is symmetric).
