@@ -10,4 +10,4 @@ The first exception usually occurs in connection with Spring.
 
 **Solution:** A solution to this problem is rebuilding the project again and ensuring AspectJ has been used to process the code (e.g., via the Maven plugin). The safest way is thus to run `mvn clean package` to rebuild the project from scratch. In IntelliJ IDEA, it is also possible to set the AspectJ compiler (`ajc`) as the Java compiler IDEA will use (this applies for running an application from the IDE).
 
-**Note:** This applies to JOPA prior to version **2.0.0**.
+**Note:** This applies to JOPA prior to version **2.0.0**. Later versions do not use AspectJ.
