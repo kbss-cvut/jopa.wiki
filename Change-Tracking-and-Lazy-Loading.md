@@ -55,6 +55,8 @@ We can see that first the `entity.getRelated()` returns a proxy object. Once we 
 
 This also means that lazy loading has to be triggered only when an entity is managed in a persistence context. Once an entity is detached, lazy loading proxies are replaced by empty values (empty collection for plural attributes, `null` for singular ones).
 
+Since 2.0.0, all `@Types`, `@OWLDataProperty` and `@OWLAnnotationProperty` attributes are always loaded eagerly. It is simpler to implement and makes no difference on repository access level.
+
 ## Prior to 2.0.0
 
 Before JOPA 2.0.0, [AspectJ](https://eclipse.dev/aspectj/) aspects were used to provide change tracking/lazy loading capabilities. JOPA's entity listening aspect join points had to be weaved into entity classes either at compile or load time. The setter join point would call the setter aspects whenever entity setter was called, so that the corresponding persistence context would be notified of the modification. Analogously, getter join point would notify the persistence context so that it could check whether the attribute was lazily loaded and its value should be fetched.
