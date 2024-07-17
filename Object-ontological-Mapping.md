@@ -68,9 +68,7 @@ public class Occurrence {
 }
 ```
 
-Note that currently the property annotations have to be placed on the fields, getter/setter annotations are not supported.
-
-If a field should not persistent, on of the following mechanisms can be used:
+If a field should not persistent, one of the following mechanisms can be used:
 * Field is `static`
 * Field is `transient`
 * Field is annotated with `@Transient`
