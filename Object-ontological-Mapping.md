@@ -72,3 +72,32 @@ If a field should not persistent, one of the following mechanisms can be used:
 * Field is `static`
 * Field is `transient`
 * Field is annotated with `@Transient`
+
+### Collection Mapping
+
+In RDF (and OWL), everything is a set - an RDF graph is a set of statements, multiple values of a property represent a set, i.e., there are not duplicates and there is no particular order. This is reflected by JOPA in that plural attributes are by default mapped to a `java.util.Set`. If the field type is `java.util.Collection`, the implementation used by JOPA will also by a set (typically a `java.util.HashSet`).
+
+Lists, i.e., ordered sequences of statements, are supported by multiple additional features:
+
+- OWL sequences
+- RDF collections
+- RDF containers
+
+#### OWL Sequences
+
+OWL sequences represent an implementation of an ontology design pattern. There are two types of sequences:
+
+1. Simple
+2. Referenced
+
+A simple list is basically a linked list of resources that each point to the next in the sequence. As such, they do not support literals. Referenced lists consist of list nodes that each point to a value (which can be a resource or a literal) and to the next node in the list. Reference list nodes are generated automatically by JOPA. The following snippet shows definition of attributes of both kinds:
+
+```java
+@Sequence
+@OWLObjectProperty(iri = "http://example.com/referencedList")
+private List<Integer> marks;
+
+@Sequence(type = SequenceType.simple)
+@OWLObjectProperty(iri = "http://example.com/simpleList")
+private List<URI> isolationLevels;
+```
