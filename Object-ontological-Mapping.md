@@ -93,11 +93,36 @@ OWL sequences represent an implementation of an ontology design pattern. There a
 A simple list is basically a linked list of resources that each point to the next in the sequence. As such, they do not support literals. Referenced lists consist of list nodes that each point to a value (which can be a resource or a literal) and to the next node in the list. Reference list nodes are generated automatically by JOPA. The following snippet shows definition of attributes of both kinds:
 
 ```java
-@Sequence
+@Sequence(type = SequenceType.referenced) // This is the default sequence type
 @OWLObjectProperty(iri = "http://example.com/referencedList")
 private List<Integer> marks;
 
 @Sequence(type = SequenceType.simple)
 @OWLObjectProperty(iri = "http://example.com/simpleList")
+private List<URI> isolationLevels;
+```
+
+#### RDF Collections
+[RDF Collections](https://www.w3.org/TR/rdf12-schema/#ch_collectionvocab), more specifically RDF lists work the same way as referenced sequences discussed above. The only difference is that RDF Lists use a controlled vocabulary and the list itself is terminated by a `rdf:nil` node (referenced sequence does not have a distinct terminal node). They can be used as follows:
+
+```java
+@RDFCollection
+@OWLObjectProperty(iri = "http://example.com/rdfCollection")
+private List<URI> isolationLevels;
+```
+
+#### RDF Containers
+[RDF Containers](https://www.w3.org/TR/rdf12-schema/#ch_containervocab) define vocabulary and an informal semantics description (it is not enforced by the standard, though) for three types of containers - alternatives, bags, and sequences. The RDF Schema specification implies that an `rdf:Alt` is a set of distinct alternative values, a `rdf:Bag` is an unordered container, and a `rdf:Seq` is an ordered sequence of values.
+JOPA enforces some basic rules based on the informal description of the meaning of the various containers:
+- A `rdf:Seq` cannot be mapped to `java.util.Set`
+- A `rdf:Alt` cannot be mapped to `java.util.List`
+
+RDF containers can store both individuals and literals.
+
+The mapping can be used for example as follows:
+
+```java
+@RDFContainer(type = RDFContainerType.SEQ)
+@OWLObjectProperty(iri = "http://example.com/rdfContainer")
 private List<URI> isolationLevels;
 ```
