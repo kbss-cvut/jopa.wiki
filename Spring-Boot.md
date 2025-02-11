@@ -9,7 +9,7 @@ import cz.cvut.kbss.jopa.exceptions.OWLPersistenceException;
 import cz.cvut.kbss.jopa.loaders.DefaultClasspathScanner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.boot.loader.jar.JarFile;
+import org.springframework.boot.loader.jar.NestedJarFile;
 
 import java.io.File;
 import java.io.IOException;
@@ -29,13 +29,14 @@ public class BootAwareClasspathScanner extends DefaultClasspathScanner {
     @Override
     protected void processJarFile(java.util.jar.JarFile jarFile) {
         LOG.trace("Scanning jar file {} for entity classes.", jarFile.getName());
-        try (final JarFile localFile = new JarFile(new File(jarFile.getName()))) {
-            final Enumeration<JarEntry> entries = localFile.entries();
+        try{
+            final Enumeration<JarEntry> entries = jarFile.entries();
             while (entries.hasMoreElements()) {
                 final JarEntry entry = entries.nextElement();
                 final String entryName = entry.getName();
                 if (isJar(entryName)) {
-                    processNestedJarEntries(localFile.getNestedJarFile(entry));
+                    final NestedJarFile nestedJar = new NestedJarFile(new File(jarFile.getName()), entryName);
+                    processNestedJarEntries(nestedJar);
                 } else {
                     processEntry(entryName);
                 }
@@ -63,6 +64,7 @@ public class BootAwareClasspathScanner extends DefaultClasspathScanner {
         }
     }
 }
+
 ```
 
 Register it with JOPA by adding it to the properties passed to `Persistence` to create an `EntityManagerFactory`.
@@ -73,32 +75,13 @@ Map<String, String> props = new HashMap<>();
 props.put(JOPAPersistenceProperties.CLASSPATH_SCANNER_CLASS, BootAwareClasspathScanner.class.getName());
 ```
 
-If you are using Spring Boot 3.2.x and later, you need the following dependency:
+Put the following dependency into your `pom.xml` (use at least version 3.2.0).
 
 ```xml
 <dependency>
     <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-loader-classic</artifactId>
+    <artifactId>spring-boot-loader</artifactId>
 </dependency>
-```
-For older versions of Spring Boot, the artifactId is just `spring-boot-loader`. Also, for Spring Boot 3.2.x and later, you need to configure the Spring Boot Maven plugin to use the classic loader:
-
-```xml
-<plugin>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-maven-plugin</artifactId>
-    <executions>
-        <execution>
-            <id>repackage</id>
-            <goals>
-                <goal>repackage</goal>
-            </goals>
-            <configuration>
-                <loaderImplementation>CLASSIC</loaderImplementation>
-            /configuration>
-        </execution>
-    </executions>
-</plugin>
 ```
 
 **Note:** The `BootAwareClasspathScanner` is not a part of JOPA because it would introduce a dependency on Spring Boot loader, which is something we currently do not want.
