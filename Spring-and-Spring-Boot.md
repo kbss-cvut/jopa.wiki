@@ -1,5 +1,9 @@
 This entry contains tips and useful information about using JOPA with Spring and Spring Boot.
 
+## Declarative Transactions
+
+To use Spring declarative transactions (`@Transactional` annotation), you can use the [JOPA-Spring-transaction](https://github.com/ledsoft/jopa-spring-transaction) project. Its GitHub page contains all the necessary information on how to set it up.
+
 ## Nested JARs
 
 If your project consists of multiple modules with JOPA entity classes being declared in a separate module from the one that contains the persistence unit declaration and setup, JOPA will not be able to discover the entity classes. This is caused by the structure of the JAR file produced by the Spring Boot Maven plugin. It contains [_nested JARs_](https://docs.spring.io/spring-boot/specification/executable-jar/nested-jars.html) which are not by default readable by the default classpath scanner implemented in JOPA.
