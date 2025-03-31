@@ -75,3 +75,12 @@ In 0.18.6, a new configuration parameter was introduced to the driver - `cz.cvut
 When connecting to a remote repository (RDF4J-compatible server), RDF4J uses Apache HTTP client with a connection pool. This pool has a maximum size that may prove insufficient for highly concurrent environments. It is now (since **1.1.2**) possible to configure the maximum size of this connection pool as well as the timeout after which a waiting connection requests will fail with an exception. The following properties can be used to configure these values:
 - `cz.cvut.kbss.ontodriver.rdf4j.max-connections` - maximum size of the connection pool. Defaults to `Math.max(20, #CPUs * 2)`, where `#CPUs` is the number of available CPUs
 - `cz.cvut.kbss.ontodriver.rdf4j.connection-request-timeout` - connection request timeout in millis, defaults to 30000ms (30s)
+
+
+## Virtuoso OntoDriver
+
+**Since 2.3.0**
+
+[OpenLink Virtuoso](https://virtuoso.openlinksw.com/) (and the open-source [Virtuoso Open-Source Edition](https://vos.openlinksw.com/owiki/wiki/VOS)) is a multi-model DBMS.
+
+
