@@ -83,4 +83,6 @@ When connecting to a remote repository (RDF4J-compatible server), RDF4J uses Apa
 
 [OpenLink Virtuoso](https://virtuoso.openlinksw.com/) (and the open-source [Virtuoso Open-Source Edition](https://vos.openlinksw.com/owiki/wiki/VOS)) is a multi-model DBMS.
 
+Typically, the URI of the repository (ontology physical URI) would be something like `jdbc:virtuoso://localhost:1111/log_enable=0`.
+
 
