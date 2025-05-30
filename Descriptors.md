@@ -53,8 +53,27 @@ Notice where the property assertion is stored this time - in the context of the 
 
 ## Plural Contexts
 It is possible to specify multiple contexts for a descriptor or any of its attributes. However, this can be used only for retrieval operations, where a union of these contexts is used to get data. This can be useful when data are stored in a set of named graphs and the application does not know concrete context for a particular entity, but it cannot use the default context to prevent data conflicts.
-For write operations (persist, update), at most one context can be specified. If multiple are encountered, an `AmbiguousContextException` is thrown.
+For write operations (persist, update), at most one context can be specified. If multiple contexts are encountered, an `AmbiguousContextException` is thrown.
 
+## Static Context Declaration
+
+Since version **2.4.0**, it is possible to use the `@Context` annotation to specify the repository context statically. The context can be specified on class or attribute level and can be configured to recursively propagate or apply only to the annotated item (class -> all instances, attribute -> referenced instances). If recursive propagation is disabled (default), any other reference/class is expected in the default context.
+
+Note that static context declaration works only when descriptor is not passed to the `EntityManager`. If a descriptor is passed to the entity manager, regardless of the depth of its specification, `@Context` is ignored throughout the object graph reachable from the subject entity. This is because the implementation creates `@Context`-based descriptors for entity classes and uses them only for `EntityManager` calls without descriptor.
+
+So, for example (assuming prefixes are declared):
+
+```java
+@Context("ex:users")    // Contexts support prefixes
+@OWLClass(iri = "foaf:Person")
+public class Person {
+    // Id, attributes, getters/setters
+}
+
+EntityManager em = // create entity manager
+Person one = em.find(id, Person.class);    // Will use a descriptor created based on `@Context` in reachable entity classes
+Person two = em.find(id, Person.class, new EntityDescriptor());    // Will use only what can be determined from the specified descriptor
+```
 
 # Language
 
