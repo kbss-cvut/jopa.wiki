@@ -45,6 +45,10 @@ The driver supports SPARQL DL queries by relying on [OWL2Query](https://kbss.fel
 
 The OWL API driver uses the _snapshot-based_ transaction isolation strategy, described above.
 
+#### OWLAPI In-memory Store
+
+OWLAPI OntoDriver supports using an embedded/in-memory store in that it will not save the ontology it worked with. Use the `cz.cvut.kbss.ontodriver.owlapi.use-volatile-storage` configuration parameter. If the driver finds a file corresponding to the `physicalUri`, it will ignore the volatile storage configuration. But if the file does not exist (e.g., when a URN such as `mem:test` is used), it will work with an OWL ontology in memory and throw it away when the driver shuts down.
+
 ## RDF4J OntoDriver
 
 Driver configuration parameters with explanation can be found in [`cz.cvut.kbss.ontodriver.rdf4j.config.Rdf4jOntoDriverProperties`](https://github.com/kbss-cvut/jopa/blob/master/ontodriver-rdf4j/src/main/java/cz/cvut/kbss/ontodriver/rdf4j/config/Rdf4jOntoDriverProperties.java). Mainly, it is about deciding whether an RDFS forward chaining rule-based reasoner should be used or not.
