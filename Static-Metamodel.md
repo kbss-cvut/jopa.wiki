@@ -89,4 +89,44 @@ The static metamodel generator is also integrate into the JOPA Maven plugin. The
 ```
 The `source-package` parameter specifies where the generator should look for entity classes to process.
 
+#### Usage with OWL2Java
+
+When using the JOPA Maven plugin to generate model (or just the `Vocabulary` file) and static metamodel, ensure that the output directory of the model generator is used as additional sources for the static metamodel generator. Otherwise, it will show errors for missing source files such as the `Vocabulary` file. See the following (shortened) example taken from [TermIt](https://github.com/kbss-cvut/termit) and notice the correspondence of `output-directory` of the `generate-vocabulary` execution and `additional-sources` of the `generate-static-metamodel` execution:
+
+```xml
+<plugin>
+    <!-- Generate entity classes from OWL integrity constraints -->
+    <groupId>cz.cvut.kbss.jopa</groupId>
+    <artifactId>jopa-maven-plugin</artifactId>
+    <version>${cz.cvut.kbss.jopa.version}</version>
+    <executions>
+        <execution>
+            <id>generate-vocabulary</id>
+            <phase>generate-sources</phase>
+            <goals>
+                <goal>owl2java-transform</goal>
+            </goals>
+            <configuration>
+                <package>cz.cvut.kbss.termit.util</package>
+                <output-directory>${project.basedir}/src/main/generated-sources</output-directory>
+                <ontology-iri>http://onto.fel.cvut.cz/ontologies/application/termit</ontology-iri>
+                <whole-ontology-as-ics>true</whole-ontology-as-ics>
+                <vocabulary-only>true</vocabulary-only>
+            </configuration>
+        </execution>
+        <execution>
+            <id>generate-static-metamodel</id>
+            <phase>generate-sources</phase>
+            <goals>
+                <goal>modelgen</goal>
+            </goals>
+            <configuration>
+                <source-package>cz.cvut.kbss.termit.model</source-package>
+                <additional-sources>${project.basedir}/src/main/generated-sources</additional-sources>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+```
+
 See the [thesis](https://dspace.cvut.cz/handle/10467/108673?locale-attribute=en) by Benjamin Rodr who implemented the static metamodel generator in JOPA for details.
