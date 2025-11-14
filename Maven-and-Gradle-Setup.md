@@ -18,6 +18,7 @@ Then, add one of the OntoDriver implementations:
     <artifactId>ontodriver-jena</artifactId>
     <!-- OR <artifactId>ontodriver-owlapi</artifactId> -->
     <!-- OR <artifactId>ontodriver-rdf4j</artifactId> -->
+    <!-- OR <artifactId>ontodriver-virtuoso</artifactId> -->
 </dependency>
 ```
 
