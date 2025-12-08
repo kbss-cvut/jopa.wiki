@@ -34,7 +34,24 @@ Nevertheless, it is often more favorable to just load the entities directly from
 - _Unbound predicate and object optimizer_ adds, as its name suggests, a triple pattern of the form `?x ?xP ?xV` into the query, making the query basically return triples with subject `?x`. The entity is then loaded from them. However, this may retrieve more data than expected and could make the query run slow. Therefore, this pattern is used only if the target type has a `@Properties` field
 - _Attribute enumerating optimizer_ adds optional groups (e.g., `OPTIONAL { ?x ex:stringAttribute ?stringAttribute }`) for each of the attributes of the target entity class. This narrows the amount of data actually retrieved by the query and should improve the query performance. This is the default optimizer used when the target entity class does not have a `@Properties` field. This optimizer is also able to work with repository contexts specified by the descriptor passed to the query API.
 
-Entity loading optimizers are not used when the query uses `OFFSET` or `LIMIT`, because they both influence the number of query result rows and could thus skew the actual results.
+Take the following typical query - select all instances of a type and see how it is modified by the optimizers:
+
+```sparql
+SELECT ?x WHERE { ?x a ?type . }
+
+# Unbound predicate and object optimizer
+SELECT ?x ?xP ?xV WHERE { ?x a ?type . ?x ?xP ?xV . }
+
+# Attribute enumerating optimizer (assume target entity class represents a person with firstName, familyName, accountName
+SELECT ?x ?xfirstName ?xfamilyName ?xaccountName WHERE {
+  ?x a ?type .
+  OPTIONAL { ?x foaf:firstName ?xfirstName }
+  OPTIONAL { ?x foaf:familyName ?xfamilyName }
+  OPTIONAL { ?x foaf:accountName ?xaccountName }
+}
+```
+
+Entity loading optimizers are not used when the query uses `OFFSET` or `LIMIT` (or the corresponding Query API methods `setFirstResult` or `setMaxResults` are used), because they both influence the number of query result rows and could thus skew the actual results.
 
 It is also necessary to emphasize that using the loading optimizers means that all inferred data are included in the loaded entity (or the query has to be executed without inference at all), so the loaded entities may contain more data than if they were loaded using the default mechanism.
 
