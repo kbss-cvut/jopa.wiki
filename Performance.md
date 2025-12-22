@@ -60,5 +60,5 @@ It is also necessary to emphasize that using the loading optimizers means that a
 
 Entity loading query result optimization can be enabled for individual queries using the `cz.cvut.kbss.jopa.query.enableEntityLoadingOptimizer` query hint (use the `QueryHints` class for convenience).
 
-From experience, this optimizer does not provide a significant performance boost, likely because of the `OPTIONAL` clauses in the query that make its execution more complex. However, it can significantly reduce the number of repository calls (if that is what you care about).
+From experience, this optimizer does not provide a significant performance boost, likely because of the `OPTIONAL` clauses in the query that make its execution more complex. So, try to make as many attributes required to reduce the number of `OPTIONAL`s. However, it can significantly reduce the number of repository calls (if that is what you care about).
 
