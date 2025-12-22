@@ -35,7 +35,7 @@ This makes query result loading typically a little slower and requires more requ
 Nevertheless, it is often more favorable to just load the entities directly from the query result (thus requiring only one request to the repository). Two optimizers are (as of 2.7.1) available for optimized entity loading from query results.
 
 - _Unbound predicate and object optimizer_ adds, as its name suggests, a triple pattern of the form `?x ?xP ?xV` into the query, making the query basically return triples with subject `?x`. The entity is then loaded from them. However, this may retrieve more data than expected and could make the query run slow. Therefore, this pattern is used only if the target type has a `@Properties` field
-- _Attribute enumerating optimizer_ adds optional groups (e.g., `OPTIONAL { ?x ex:stringAttribute ?stringAttribute }`) for each of the attributes of the target entity class. This narrows the amount of data actually retrieved by the query and should improve the query performance. This is the default optimizer used when the target entity class does not have a `@Properties` field. This optimizer is also able to work with repository contexts specified by the descriptor passed to the query API.
+- _Attribute enumerating optimizer_ adds optional groups (e.g., `OPTIONAL { ?x ex:stringAttribute ?stringAttribute }`) for each of the attributes of the target entity class. If the attribute is required (e.g., it has `@ParticipationConstraints(nonEmpty=true)`), the attribute triple pattern is added without the `OPTIONAL` (i.e., `?x ex:firstName ?firstName`) This narrows the amount of data actually retrieved by the query and should improve the query performance. This is the default optimizer used when the target entity class does not have a `@Properties` field. This optimizer is also able to work with repository contexts specified by the descriptor passed to the query API.
 
 Take the following typical query - select all instances of a type and see how it is modified by the optimizers:
 
@@ -59,4 +59,6 @@ Entity loading optimizers are not used when the query uses `OFFSET` or `LIMIT` (
 It is also necessary to emphasize that using the loading optimizers means that all inferred data are included in the loaded entity (or the query has to be executed without inference at all), so the loaded entities may contain more data than if they were loaded using the default mechanism.
 
 Entity loading query result optimization can be enabled for individual queries using the `cz.cvut.kbss.jopa.query.enableEntityLoadingOptimizer` query hint (use the `QueryHints` class for convenience).
+
+From experience, this optimizer does not provide a significant performance boost, likely because of the `OPTIONAL` clauses in the query that make its execution more complex. However, it can significantly reduce the number of repository calls (if that is what you care about).
 
