@@ -62,3 +62,10 @@ Entity loading query result optimization can be enabled for individual queries u
 
 From experience, this optimizer does not provide a significant performance boost, likely because of the `OPTIONAL` clauses in the query that make its execution more complex. So, try to make as many attributes required to reduce the number of `OPTIONAL`s. However, it can significantly reduce the number of repository calls (if that is what you care about).
 
+## Fetch Graph-based Entity Loading
+
+Since **2.10.0**
+
+A fetch graph may be passed to a query as a hint describing which parts of an object graph related to the query's root should be fetched. This allows JOPA to optimize the fetching by modifying the query in such a way that all the relevant data are loaded as part of the query execution and no additional repository calls are necessary. This has the potential of turning a `O(1+n*m)` complexity operation (`1` for query execution, `n` root entities matching the query, `m` eagerly fetched references of each root entity in the object graph) into a `O(1)` operation (just run the query).
+
+An instance of `cz.cvut.kbss.jopa.model.EntityGraph` is used to describe the fetch graph and can be obtained from the `EntityManager` for an entity class. When the `EntityGraph` instance is passed as a fetch graph hint to the query, JOPA will, based on the `EntityGraph`, modify the query so that all the attributes and references specified by the `EntityGraph` are retrieved as part of the query and the result loader will the reconstruct the corresponding entities from them.
