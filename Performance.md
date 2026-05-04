@@ -68,4 +68,62 @@ Since **2.10.0**
 
 A fetch graph may be passed to a query as a hint describing which parts of an object graph related to the query's root should be fetched. This allows JOPA to optimize the fetching by modifying the query in such a way that all the relevant data are loaded as part of the query execution and no additional repository calls are necessary. This has the potential of turning a `O(1+n*m)` complexity operation (`1` for query execution, `n` root entities matching the query, `m` eagerly fetched references of each root entity in the object graph) into a `O(1)` operation (just run the query).
 
-An instance of `cz.cvut.kbss.jopa.model.EntityGraph` is used to describe the fetch graph and can be obtained from the `EntityManager` for an entity class. When the `EntityGraph` instance is passed as a fetch graph hint to the query, JOPA will, based on the `EntityGraph`, modify the query so that all the attributes and references specified by the `EntityGraph` are retrieved as part of the query and the result loader will the reconstruct the corresponding entities from them.
+An instance of `cz.cvut.kbss.jopa.model.EntityGraph` is used to describe the fetch graph and can be obtained from the `EntityManager` for an entity class. When the `EntityGraph` instance is passed as a fetch graph hint to the query, JOPA will, based on the `EntityGraph`, modify the query so that all the attributes and references specified by the `EntityGraph` are retrieved as part of the query and the result loader will then reconstruct the corresponding entities from them.
+
+Consider a simple model represented by the following class diagram:
+<img width="755" height="139" alt="image" src="https://github.com/user-attachments/assets/6a562a09-279a-4afa-b6d4-e88ed2f162c0" />
+and assume that both `hasPhone` and `hasManufacturer` have fetch type `EAGER` in the corresponding entity classes.
+
+A typical query to get all persons (`SELECT p FROM Person p`) would by default:
+1. Run the query to get identifiers of all matching instances (translated SPARQL would be something like `SELECT ?x WHERE { ?x a ex:person . }`)
+2. Load each instance of `Person` based on the identifier
+3. Load each `Phone` associated with the person
+4. Load the manufacturer of each phone (presumably these will hit second-level cache quite often)
+
+That can be a lot of calls to the repository. Let's assume we are interested only in basic metadata of each person and we do not need info about their phones (for example for a table with the list of all persons in the system, phone would be relevant only when the user would navigate to the person's detail page). We do not want to change the fetch type for `Person.hasPhone`. In that case, we could use a fetch graph as follows:
+
+```java
+EntityManager em = // obtain entity manager
+EntityGraph<Person> fetchGraph = em.createEntityGraph(Person.class);
+fetchGraph.addAttributeNodes("firstName", "lastName", "username");
+```
+This will result in JOPA modifying the query as follows (assuming none of the attributes in `Person` have minimum cardinality of 1):
+```sparql
+SELECT ?x ?x_firstName ?x_lastName ?x_username WHERE {
+  ?x a ex:person .
+  OPTIONAL { ?x ex:hasFirstName ?x_firstName . }
+  OPTIONAL { ?x ex:hasLastName ?x_lastName . }
+  OPTIONAL { ?x ex:hasUsername ?x_username . }
+}
+```
+And JOPA will reconstruct the `Person` instances based on the returned data. If we created the fetch with reference to `Phone` and selected only its model:
+```java
+EntityManager em = // obtain entity manager
+EntityGraph<Person> fetchGraph = em.createEntityGraph(Person.class);
+fetchGraph.addAttributeNodes("firstName", "lastName", "username");
+Subgraph<Phone> phoneGraph = fetchGraph.addSubgraph("hasPhone");
+phoneGraph.addAttributeNodes("model");
+```
+Resulting in the following SPARQL query:
+```sparql
+SELECT ?x ?x_firstName ?x_lastName ?x_username ?x_hasPhone ?x_hasPhone_model WHERE {
+  ?x a ex:person .
+  OPTIONAL { ?x ex:hasFirstName ?x_firstName . }
+  OPTIONAL { ?x ex:hasLastName ?x_lastName . }
+  OPTIONAL { ?x ex:hasUsername ?x_username . }
+  OPTIONAL {
+    ?x ex:hasPhone ?x_hasPhone .
+    ?x_hasPhone a ex:phone .
+    OPTIONAL { ?x_hasPhone ex:hasModel ?x_hasPhone_model . }
+  }
+}
+```
+
+### Limitations of Using Fetch Graphs
+There are some limitations to this approach of generating SPARQL queries to load entity data (which is why it is not used by default and only enabled by explicitly providing the fetch graph).
+
+- SPARQL does not allow distinguishing asserted and inferred data. Since JOPA does distinguish between them, using fetch graph bypasses this feature and may lead to more data loaded for an entity that when using `em.find`.
+- For plural attributes this could lead to a significant blowup of the number of result rows because the SPARQL engine will combine rows with different values for the same subject. JOPA is able to load to result correctly, but the query result set itself could be so large that the server may fail to return a proper response or its processing (generating and serialization on server, deserialization and processing on the client) may have worse performance than the default result loading mechanism. JOPA attempts to prevent this using SPARQL 1.1 `GROUP_CONCAT`, but this has its own limitations (will be discussed below).
+- Since the number of result rows may be higher than when executing just the basic query, this approach does not work when the query contains `LIMIT` or `OFFSET` clauses, because it could return incorrect results.
+- Named graphs (repository contexts) are supported in that when a `Descriptor` with contexts is provided for the query, the named graphs will be added to the modified query. At most one context must be specified for each entity in the object graph.
+- If the query itself contains `SERVICE` or `GRAPH` clauses, the query modification is disabled
