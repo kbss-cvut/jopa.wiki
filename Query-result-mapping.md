@@ -33,6 +33,7 @@ This has the advantage of not requiring additional repository calls. However, no
 * Queries are by default run with inference, so the result may contain unintentional inferred data
 * If entity data are in named graphs, the query must specify them
 * If any of the attributes may be without value, the query must use `OPTIONAL` to specify that
+* The mapping does not extend to references, only the root entity can be mapped like this
 
 It is thus generally advised to not use the results of such queries in update transactions.
 
