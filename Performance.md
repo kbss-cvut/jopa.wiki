@@ -126,4 +126,46 @@ There are some limitations to this approach of generating SPARQL queries to load
 - For plural attributes this could lead to a significant blowup of the number of result rows because the SPARQL engine will combine rows with different values for the same subject. JOPA is able to load to result correctly, but the query result set itself could be so large that the server may fail to return a proper response or its processing (generating and serialization on server, deserialization and processing on the client) may have worse performance than the default result loading mechanism. JOPA attempts to prevent this using SPARQL 1.1 `GROUP_CONCAT`, but this has its own limitations (will be discussed below).
 - Since the number of result rows may be higher than when executing just the basic query, this approach does not work when the query contains `LIMIT` or `OFFSET` clauses, because it could return incorrect results.
 - Named graphs (repository contexts) are supported in that when a `Descriptor` with contexts is provided for the query, the named graphs will be added to the modified query. At most one context must be specified for each entity in the object graph.
-- If the query itself contains `SERVICE` or `GRAPH` clauses, the query modification is disabled
+- If the query itself contains `SERVICE` or `GRAPH` clauses, the query modification is disabled.
+- Do not use fetch graph in reference cycles.
+
+### Using `GROUP_CONCAT` to Reduce Number of Result Rows
+
+As described above, the fetch graph-based query rewriting may lead to a significant increase in the number of result set rows. For instance, if a person in the previous example has five phones (and assuming they have firstName, lastName, and username), the object graph centered around that person instance will be represented by 5 rows. If `Person` had another plural attribute, the number of rows would be multiplied by the number of results for that attribute (this applies recursively).
+
+To mitigate this issue, JOPA will attempt to group values of plural attributes using SPARQL 1.1 `GROUP_CONCAT`. However, this optimization has its own limitations:
+- It cannot be used on whole entities (so the `Person`-`Phone` example above cannot be optimized by it), only on direct values.
+- It can only be used on the 'leaf' entity in an entity reference chain. Let's say `A` points to multiple `B`s which point to multiple `C`s which have a set of references represented by URIs. In this case, only `C.references` can be optimized by `GROUP_CONCAT` to preserve correct pairing of result rows with values.
+
+Currently, the `GROUP_CONCAT` optimization works for:
+- types (`@Types`)
+- Plural object property attributes whose values are only identifiers, not entities
+- Multilingual string attributes
+- Plural literal values
+
+The following sample entity shows where `GROUP_CONCAT` can and cannot be used
+```java
+@OWLClass(iri = "ex:Sample")
+public class Sample {
+
+  // CANNOT optimize with GROUP_CONCAT
+  @OWLObjectProperty(iri = "ex:pluralReferenceEntity")
+  private Set<Thing> pluralReferenceEntity;
+
+  // CAN optimize with GROUP_CONCAT, would work also for String and URL
+  @OWLObjectProperty(iri = "ex:pluralReferenceUri")
+  private Set<URI> pluralReferenceUri;
+
+  // CAN optimize with GROUP_CONCAT
+  @OWLAnnotationProperty(iri = "RDFS.LABEL")
+  private MultilingualString label;
+
+  // CAN optimize with GROUP_CONCAT
+  @OWLDataProperty(iri = "ex:evaluations")
+  private Set<Integer> evaluations;
+
+  // CAN optimize with GROUP_CONCAT
+  @Types
+  private Set<String> types;
+}
+```
