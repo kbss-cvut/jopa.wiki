@@ -169,3 +169,5 @@ public class Sample {
   private Set<String> types;
 }
 ```
+
+Note that the `GROUP_CONCAT` optimization is disabled when query contains an `ORDER BY` clause as it could break the ordering (and it actually applies an ordering by itself).
