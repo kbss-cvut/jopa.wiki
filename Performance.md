@@ -98,6 +98,7 @@ SELECT ?x ?x_firstName ?x_lastName ?x_username WHERE {
 ```
 And JOPA will reconstruct the `Person` instances based on the returned data. If we created the fetch with reference to `Phone` and selected only its model:
 ```java
+// The graph can also be declared using the @NamedEntityGraph annotation
 EntityManager em = // obtain entity manager
 EntityGraph<Person> fetchGraph = em.createEntityGraph(Person.class);
 fetchGraph.addAttributeNodes("firstName", "lastName", "username");
