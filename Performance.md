@@ -172,3 +172,5 @@ public class Sample {
 ```
 
 Note that the `GROUP_CONCAT` optimization is disabled when query contains an `ORDER BY` clause as it could break the ordering (and it actually applies an ordering by itself).
+
+Fetch graph usage example can be found in [JOPA Examples](https://github.com/kbss-cvut/jopa-examples/tree/master/example09-queries).
