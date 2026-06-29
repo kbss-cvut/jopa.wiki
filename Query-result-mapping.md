@@ -11,7 +11,54 @@ A find all query can thus look like this:
 ```Java
 List<Person> result = em.createNativeQuery("SELECT ?x WHERE { ?x a foaf:Person . }", Person.class).getResultList();
 ```
-What this does is that it runs the query and then loads the entity for each result row (basically corresponding to calling `EntityManager.find`).
+What this does is that it runs the query and then loads the entity for each result row (basically corresponding to calling `EntityManager.find`). Query hints can modify this behavior to make JOPA select multiple relevant attributes in a single query and reconstruct the instances from them.
+
+#### Entity Graphs
+
+An `EntityGraph` can be used to specify which attributes of an entity should be loaded. This allows overriding the default eager/lazy fetch behavior. Moreover, when an `EntityGraph` is passed to a query as a hint, the query is automatically modified by JOPA so that the relevant instance data are returned by the query and additional repository calls are not necessary. See the [Perfomance](https://github.com/kbss-cvut/jopa/wiki/Performance#fetch-graph-based-entity-loading) page for details.
+
+Consider an object model based on the following UML class diagram:
+
+<img width="755" height="139" alt="image" src="https://github.com/user-attachments/assets/6a562a09-279a-4afa-b6d4-e88ed2f162c0" />
+
+Let's assume we are interested only in basic metadata of each person, and we do not need info about their phones (for example for a table with the list of all persons in the system, phone would be relevant only when the user would navigate to the person's detail page). We do not want to change the fetch type for `Person.hasPhone`. In that case, we could create an `EntityGraph` as follows and then pass it as fetch graph hint to the query API:
+
+```java
+EntityManager em = // obtain entity manager
+EntityGraph<Person> fetchGraph = em.createEntityGraph(Person.class);
+fetchGraph.addAttributeNodes("firstName", "lastName", "username");
+```
+
+Programmatic creation of entity graphs provides the most flexibility but can often be tedious. Another option is to declare the entity graph
+as a `@NamedEntityGraph` and refer to it by name (similar to how named queries work). Here is an equivalent named entity graph declaration and another one where the phones model and serial number is retrieved:
+
+```java
+@NamedEntityGraphs({
+    @NamedEntityGraph(name = "Person.findBare", attributeNodes = {
+        @NamedAttributeNode("firstName"),
+        @NamedAttributeNode("lastName"),
+        @NamedAttributeNode("username")
+    }),
+    @NamedEntityGraph(name = "Person.findWithPhone", attributeNodes = {
+        @NamedAttributeNode("firstName"),
+        @NamedAttributeNode("lastName"),
+        @NamedAttributeNode("username"),
+        @NamedAttributeNode(value = "phone", subgraph = "Phone"),
+    },  subgraphs = {
+        @NamedSubgraph(name = "Phone", attributeNodes = {
+            @NamedAttributeNode("model"),
+            @NamedAttributeNode("serialNumber")
+        })
+    }),
+})
+```
+
+Such named entity graph can be retrieved from an entity manager by its name:
+
+```java
+EntityManager em = // obtain entity manager
+EntityGraph<?> fetchGraph = em.getEntityGraph("Person.findBare");
+```
 
 ### Direct Mapping to Entity Attributes
 
