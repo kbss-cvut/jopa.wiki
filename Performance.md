@@ -72,6 +72,7 @@ An instance of `cz.cvut.kbss.jopa.model.EntityGraph` is used to describe the fet
 
 Consider a simple model represented by the following class diagram:
 <img width="755" height="139" alt="image" src="https://github.com/user-attachments/assets/6a562a09-279a-4afa-b6d4-e88ed2f162c0" />
+
 and assume that both `hasPhone` and `hasManufacturer` have fetch type `EAGER` in the corresponding entity classes.
 
 A typical query to get all persons (`SELECT p FROM Person p`) would by default:
@@ -87,7 +88,9 @@ EntityManager em = // obtain entity manager
 EntityGraph<Person> fetchGraph = em.createEntityGraph(Person.class);
 fetchGraph.addAttributeNodes("firstName", "lastName", "username");
 ```
+
 This will result in JOPA modifying the query as follows (assuming none of the attributes in `Person` have minimum cardinality of 1):
+
 ```sparql
 SELECT ?x ?x_firstName ?x_lastName ?x_username WHERE {
   ?x a ex:person .
@@ -105,7 +108,9 @@ fetchGraph.addAttributeNodes("firstName", "lastName", "username");
 Subgraph<Phone> phoneGraph = fetchGraph.addSubgraph("hasPhone");
 phoneGraph.addAttributeNodes("model");
 ```
+
 Resulting in the following SPARQL query:
+
 ```sparql
 SELECT ?x ?x_firstName ?x_lastName ?x_username ?x_hasPhone ?x_hasPhone_model WHERE {
   ?x a ex:person .
@@ -119,6 +124,8 @@ SELECT ?x ?x_firstName ?x_lastName ?x_username ?x_hasPhone ?x_hasPhone_model WHE
   }
 }
 ```
+
+Details on how to create or declare entity graphs can be found on the [Query result mapping](https://github.com/kbss-cvut/jopa/wiki/Query-result-mapping#entity-graphs) page.
 
 ### Limitations of Using Fetch Graphs
 There are some limitations to this approach of generating SPARQL queries to load entity data (which is why it is not used by default and only enabled by explicitly providing the fetch graph).
