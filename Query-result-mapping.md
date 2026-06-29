@@ -29,6 +29,18 @@ EntityGraph<Person> fetchGraph = em.createEntityGraph(Person.class);
 fetchGraph.addAttributeNodes("firstName", "lastName", "username");
 ```
 
+If our entity graph should also fetch data of a referenced entity, we need to add corresponding subgraphs. For example:
+
+```java
+EntityManager em = // obtain entity manager
+EntityGraph<Person> fetchGraph = em.createEntityGraph(Person.class);
+fetchGraph.addAttributeNodes("firstName", "lastName", "username");
+Subgraph<Phone> phoneGraph = fetchGraph.addSubgraph("hasPhone");
+phoneGraph.addAttributeNodes("model", "serialNumber");
+```
+
+Metamodel attributes can be used instead of attribute names when constructing the entity graph as well.
+
 Programmatic creation of entity graphs provides the most flexibility but can often be tedious. Another option is to declare the entity graph
 as a `@NamedEntityGraph` and refer to it by name (similar to how named queries work). Here is an equivalent named entity graph declaration and another one where the phones model and serial number is retrieved:
 
@@ -53,7 +65,7 @@ as a `@NamedEntityGraph` and refer to it by name (similar to how named queries w
 })
 ```
 
-Such named entity graph can be retrieved from an entity manager by its name:
+Typically, you would place this annotation on the corresponding entity class, but it is not strictly required. Such named entity graph can be retrieved from an entity manager by its name:
 
 ```java
 EntityManager em = // obtain entity manager
