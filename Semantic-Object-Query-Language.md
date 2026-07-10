@@ -3,11 +3,12 @@ The **Semantic Object Query Language** (**SOQL**) is an object query language an
 The goal is to support as many features of JPQL as possible, but taking into account the specifics of SPARQL and ontologies.
 
 ### Supported Features
-* `SELECT`, `DISTINCT`
+* `SELECT`, `ASK` (since **2.11.0**)
+* `DISTINCT`
 * Join by property path (`p.phone.number`)
 * `LIKE`, `AND`, `OR`, `NOT`, (since **0.20.0**) `IN`, (since **1.1.0**) `MEMBER OF`
 * `ORDER BY`, `GROUP BY`
-* `COUNT` - on entity result, e.g. `SELECT COUNT(p) FROM Person p`
+* `COUNT`
 * Comparison operators - `>`, `<`, `>=`, `<=`, `=`, `<>` (alternatively `!=`)
 * (Since **0.22.0**) Functions on strings - `UPPER`, `LOWER`, `LENGTH`
 * (Since **0.22.0**) Functions on numbers - `ABS`, `CEIL`, `FLOOR`
@@ -24,6 +25,7 @@ The goal is to support as many features of JPQL as possible, but taking into acc
 * `SELECT p FROM Person p WHERE p.username IN :authorizedUsers`
 * `SELECT p FROM Person p WHERE :adminType MEMBER OF p.types`
 * `SELECT t FROM Term t WHERE LANG(t.label) = :uiLanguage`
+* `ASK FROM Person p WHERE p.age > :age`
 
 See [`SoqlQueryParserTest`](https://github.com/kbss-cvut/jopa/blob/master/jopa-impl/src/test/java/cz/cvut/kbss/jopa/query/soql/SoqlQueryParserTest.java) for more examples.
 
@@ -31,8 +33,8 @@ See [`SoqlQueryParserTest`](https://github.com/kbss-cvut/jopa/blob/master/jopa-i
 The following features are not implemented, yet:
 
 * Parentheses in the `WHERE` clause
-* `ASK`, `OPTIONAL`
-* Aggregation functions besides `count` (furthermore, `count` works only for entities)
+* `OPTIONAL`
+* Aggregation functions besides `count`
 * Complex joins
 * Projection of multiple entities or entity attributes -> currently, only an entity (or its count) can be projected from the query
-* Inner select
+* Inner selects
