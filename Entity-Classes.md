@@ -204,3 +204,39 @@ results. In case of lazily loaded attributes, the `PostLoad` will occur when the
 All the lifecycle operations are cascaded.
 
 Note that `EntityManager` is not available in lifecycle callbacks and attempts to access it (e.g. via CDI in entities) are discouraged, as they may interfere with the entity processing logic.
+
+## Entity Identifiers
+
+Entity identifiers in RDF/OWL should be [IRIs](https://en.wikipedia.org/wiki/Internationalized_Resource_Identifier). In JOPA, valid identifier types are `java.net.URI`, `java.lang.String` and `java.net.URL`. Typically, a URI is preferred. It should, however, be an absolute URI, providers such as RDF4J will refuse non-absolute URIs.
+
+You can set the identifier of an entity manually or mark the identifier as generated and let JOPA generate the identifier for you. The identifier is generated as soon as a new entity is registered in the persistence context. If the identifier is marked as generated but it already contains a value, it is **not** overwritten by JOPA.
+
+### Identifier Generators
+
+The default identifier generator concatenates the IRI of the ontological class the entity class is mapped to, the string `_instance` and a randomly generated number. So, for an instance of FOAF Person (`http://xmlns.com/foaf/0.1/Person`), the identifier may be `http://xmlns.com/foaf/0.1/Person_instance123456`.
+
+It is also possible to provide a custom identifier generator. It must implement the `IdentifierGenerator` interface and is specified using the `@IdGenerator` annotation on the identifier field for which it should be used. As usual with such classes, they should be stateless and they must have a public no-arg constructor. For convenience, the class `AbstractIdentifierGenerator` is provided with a method for checking for the uniqueness of the generated identifier. An example UUID-based identifier generator may look like this:
+
+```java
+public static class UuidBasedIdGenerator extends AbstractIdentifierGenerator {
+    @Override
+    public <T> Object generate(Object entity, EntityType<T> entityClass, Connection connection) {
+        final String classIri = entityClass.getIRI().toString();
+        int counter = 0;
+        while (counter++ < 50) {
+            URI iri = URI.create(classIri + "_" + UUID.randomUUID());
+            if (!exists(iri, entityClass.getIRI().toURI(), connection)) {
+                return iri;
+            }
+        }
+        throw new IdentifierGenerationException("Unable to generate identifier for " + entityClass.getIRI());
+    }
+}
+```
+
+And then use it on an entity class' identifier:
+```java
+@Id(generated = true)
+@IdGenerator(UuidBasedIdGenerator.class)
+URI id;
+```
