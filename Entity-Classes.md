@@ -215,7 +215,7 @@ You can set the identifier of an entity manually or mark the identifier as gener
 
 The default identifier generator concatenates the IRI of the ontological class the entity class is mapped to, the string `_instance` and a randomly generated number. So, for an instance of FOAF Person (`http://xmlns.com/foaf/0.1/Person`), the identifier may be `http://xmlns.com/foaf/0.1/Person_instance123456`.
 
-It is also possible to provide a custom identifier generator. It must implement the `IdentifierGenerator` interface and is specified using the `@IdGenerator` annotation on the identifier field for which it should be used. As usual with such classes, they should be stateless and they must have a public no-arg constructor. For convenience, the class `AbstractIdentifierGenerator` is provided with a method for checking for the uniqueness of the generated identifier. An example UUID-based identifier generator may look like this:
+It is also possible to provide a custom identifier generator (since **2.11.0**). It must implement the `IdentifierGenerator` interface and is specified using the `@IdGenerator` annotation on the identifier field for which it should be used. As usual with such classes, they should be stateless and they must have a public no-arg constructor. For convenience, the class `AbstractIdentifierGenerator` is provided with a method for checking for the uniqueness of the generated identifier. An example UUID-based identifier generator may look like this:
 
 ```java
 public static class UuidBasedIdGenerator extends AbstractIdentifierGenerator {
