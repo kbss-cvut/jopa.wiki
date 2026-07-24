@@ -27,7 +27,7 @@ Literal mapping is mainly based on the [XML Schema built-in Datatypes](https://w
 | `xsd:decimal` | `java.math.BigDecimal` | |
 | `xsd:anyURI` | `java.net.URI` | |
 
-_Probably the most important is the distinction in mapping `xsd:int` and `xsd:integer`. This is based on the defined ranges of both datatypes and their comparison to the respective Java types.
+_Probably the most important is the distinction in mapping `xsd:int` and `xsd:integer`. This is based on the defined ranges of both datatypes and their comparison to the respective Java types._
 
 
 ## Temporal Mapping
