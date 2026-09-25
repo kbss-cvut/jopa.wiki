@@ -63,6 +63,10 @@ Date values are stored as [`xsd:date`](http://books.xmlschemata.org/relaxng/ch19
 
 Both Java `Duration` and `Period` classes are mapped to [`xsd:duration`](http://books.xmlschemata.org/relaxng/ch19-77073.html). When loading the value, JOPA first attempts to parse it as `Duration`, if it fails (meaning the value is too large for `Duration`), it is parsed as `Period`.
 
+## Strings and Language Strings
+
+See the [Strings and Languages wiki page](https://github.com/kbss-cvut/jopa/wiki/Strings-and-Languages).
+
 ## Resources
 
 Check out `XsdDatatypeMapper`, `DateTimeUtil` and `XsdTemporalMapper` in the _datatype_ module for details on the implementation.
