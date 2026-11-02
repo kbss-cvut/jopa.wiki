@@ -6,7 +6,7 @@ The goal is to support as many features of JPQL as possible, but taking into acc
 * `SELECT`, `ASK` (since **2.11.0**)
 * `DISTINCT`
 * Join by property path (`p.phone.number`)
-* `REGEX` (since **3.0.0**), `LIKE`, `AND`, `OR`, `NOT`, (since **0.20.0**) `IN`, (since **1.1.0**) `MEMBER OF`
+* `REGEX` (since **3.0.0**), `LIKE` (with semantics corresponding to JPQL since 3.0.0), `AND`, `OR`, `NOT`, (since **0.20.0**) `IN`, (since **1.1.0**) `MEMBER OF`
 * `ORDER BY`, `GROUP BY`
 * `COUNT`
 * Comparison operators - `>`, `<`, `>=`, `<=`, `=`, `<>` (alternatively `!=`)
