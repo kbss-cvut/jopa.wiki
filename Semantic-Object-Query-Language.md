@@ -6,7 +6,7 @@ The goal is to support as many features of JPQL as possible, but taking into acc
 * `SELECT`, `ASK` (since **2.11.0**)
 * `DISTINCT`
 * Join by property path (`p.phone.number`)
-* `LIKE`, `AND`, `OR`, `NOT`, (since **0.20.0**) `IN`, (since **1.1.0**) `MEMBER OF`
+* `REGEX` (since **3.0.0**), `LIKE`, `AND`, `OR`, `NOT`, (since **0.20.0**) `IN`, (since **1.1.0**) `MEMBER OF`
 * `ORDER BY`, `GROUP BY`
 * `COUNT`
 * Comparison operators - `>`, `<`, `>=`, `<=`, `=`, `<>` (alternatively `!=`)
@@ -33,7 +33,7 @@ See [`SoqlQueryParserTest`](https://github.com/kbss-cvut/jopa/blob/master/jopa-i
 The following features are not implemented, yet:
 
 * Parentheses in the `WHERE` clause
-* `OPTIONAL`
+* `OPTIONAL`, `SERVICE`, `GRAPH`
 * Aggregation functions besides `count`
 * Complex joins
 * Projection of multiple entities or entity attributes -> currently, only an entity (or its count) can be projected from the query
